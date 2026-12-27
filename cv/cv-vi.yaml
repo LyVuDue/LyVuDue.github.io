@@ -20,7 +20,7 @@ cv:
         end_date: present
         location: TP. Hồ Chí Minh
         highlights:
-          - 'Các học phần liên quan: An ninh mạng máy tính (ADNT330580), Mạng máy tính, Hệ điều hành Linux, Lập trình hệ thống.'
+          - 'Các học phần tiêu biểu: Mạng máy tính nâng cao (ADNT330580), Tấn công và phòng thủ mạng, Hệ điều hành Linux, Lập trình hệ thống.'
     Dự án thực hành:
       - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab) — Thực nghiệm Red Team vs Blue Team (Cyber Kill Chain)'
         date: 2026

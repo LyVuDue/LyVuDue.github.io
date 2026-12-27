@@ -20,7 +20,7 @@ cv:
         end_date: present
         location: Ho Chi Minh City
         highlights:
-          - 'Relevant coursework: Network Security (ADNT330580), Computer Networks, Linux Administration, Systems Programming.'
+          - 'Relevant coursework: Advanced Computer Networks (ADNT330580), Network Attack & Defense, Linux Administration, Systems Programming.'
     Selected Projects:
       - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab) — Red Team vs Blue Team Enterprise Simulation'
         date: 2026
