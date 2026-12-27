@@ -26,32 +26,32 @@ cv:
         date: 2026
         location: Node.js · Defense-in-Depth
         highlights:
-          - Built a dual-mode DMZ sandbox (`vulnerable` vs `hardened`) automating a 7-step Cyber Kill Chain / CEH attack flow (Recon, `.env` leak, SQLi, LFI, XSS, Brute-Force/Session, Webshell).
-          - Integrated SentinelLog (22 MITRE ATT&CK alerts) and GuardFolder SHA-256 FIM to validate multi-layer hardening, improving block rate from 0% to 100% (7/7 blocked).
+          - Built a dual-mode DMZ sandbox (`vulnerable` vs `hardened`) automating a 9-stage Cyber Kill Chain / CEH flow (Recon, `.env`, SQLi, LFI, XSS, CMDi, Brute-Force/Session, Headers, Webshell) with HTTP Packet Inspector.
+          - Integrated SentinelLog and GuardFolder SHA-256 FIM to validate multi-layer hardening, improving block rate from 0% to 100% (9/9 blocked).
       - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Cisco IOS Configuration Security Auditor'
         date: 2026
-        location: Node.js · CIS Benchmark
+        location: Node.js · CIS & NIST 800-53
         highlights:
-          - Built a zero-dependency CLI and local web auditor evaluating Cisco IOS/IOS-XE `running-config` files against 19 CIS controls (SSHv2, Telnet, plaintext secrets, SNMP, Port Security, DHCP Snooping, ACLs).
-          - Implemented 0–100 compliance scoring, automated IOS CLI remediation snippets, HTML/JSON reports, and automated unit tests (`node:test`).
+          - Audited Cisco IOS/IOS-XE `running-config` files against 19 CIS & NIST 800-53 controls with 0–100 scoring and Before/After config diffing.
+          - Generated turnkey `.ios` hardening scripts and HTML/JSON reports, verified with 6 automated tests (`node:test`).
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Web & SSH Log Threat Detection Engine'
         date: 2026
         location: Node.js · MITRE ATT&CK
         highlights:
-          - Developed a multi-source parser for Nginx/Apache access logs and Linux OpenSSH `auth.log` covering 9 detection rules (SQLi, CMDi, LFI, XSS, sensitive probing, scanners, 404 fuzzing, SSH brute-force and compromise).
-          - Implemented per-IP risk scoring, severity filtering dashboard, and HTML/JSON/CSV incident report exports.
+          - Parsed Nginx/Apache and OpenSSH logs (including Ubuntu 24.04 ISO-8601) across 9 detection rules with a MITRE ATT&CK Tactics matrix.
+          - Built per-IP risk scoring, automated `iptables`/`ufw`/`nginx` blocklist generation, and HTML/JSON/CSV incident exports.
       - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — DevSecOps Secret & API Key Scanner'
         date: 2026
-        location: Node.js · GitHub Actions
+        location: Node.js · SARIF 2.1 · CI/CD
         highlights:
-          - Combined 11 high-signal regex detectors (AWS, GitHub PAT, OpenAI, Stripe, PEM keys, DB URIs, JWT) with Shannon Entropy heuristics (≥ 3.85) to flag hardcoded credentials.
-          - Added automatic secret masking, `.secretshieldignore` suppression, and a GitHub Actions CI gate returning exit code `2` on detected leaks.
+          - Scanned repositories and `git diff --cached` (pre-commit) using 15 curated regexes (AWS, GitHub, Azure, npm, Bearer, PEM, DB URI) plus Shannon Entropy (≥ 3.85).
+          - Added secret masking, `.secretshieldignore`, SARIF 2.1.0 export for GitHub Code Scanning, and a GitHub Actions CI gate.
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor (FIM)'
         date: 2026
         location: Node.js · SHA-256 · HMAC
         highlights:
-          - Hardened a SHA-256 directory integrity monitor with HMAC-SHA256 baseline signing (`crypto.timingSafeEqual`) to detect baseline tampering.
-          - Added recursive real-time file monitoring (`fs.watch`) and Telegram Bot API alerting, verified with 6 automated tests.
+          - Built SHA-256 integrity monitoring with `.guardignore` filtering and HMAC-SHA256 signed baseline snapshot history (`timingSafeEqual`).
+          - Added recursive real-time monitoring (`fs.watch`), Telegram Bot alerts, and HTML/JSON/CSV reports (7/7 tests passing).
       - name: Enterprise 3-Zone Network Security Architecture (Inside / DMZ / Outside)
         date: 2026
         location: Cisco 2911 · 3560 · 2960

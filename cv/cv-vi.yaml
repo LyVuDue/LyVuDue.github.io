@@ -26,32 +26,32 @@ cv:
         date: 2026
         location: Node.js · Defense-in-Depth
         highlights:
-          - Dựng DMZ sandbox 2 chế độ (`vulnerable` vs `hardened`) mô phỏng 7 kịch bản tấn công theo CEH (Recon/Fuzzing, lộ `.env`, SQLi, LFI, XSS, Brute-Force/Session, Webshell).
-          - Tích hợp SentinelLog (22 cảnh báo MITRE ATT&CK) và GuardFolder FIM kiểm chứng hiệu quả phòng thủ nhiều lớp từ 0% lên 100% (chặn 7/7 kịch bản).
+          - Dựng DMZ sandbox 2 chế độ (`vulnerable` vs `hardened`) mô phỏng 9 kịch bản tấn công theo CEH (Recon, `.env`, SQLi, LFI, XSS, CMDi, Brute-Force/Session, Headers, Webshell) kèm HTTP Packet Inspector.
+          - Tích hợp SentinelLog và GuardFolder FIM kiểm chứng phòng thủ nhiều lớp từ 0% lên 100% (chặn 9/9 kịch bản).
       - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Kiểm toán cấu hình bảo mật Cisco IOS'
         date: 2026
-        location: Node.js · CIS Benchmark
+        location: Node.js · CIS & NIST 800-53
         highlights:
-          - Xây dựng công cụ CLI và giao diện Web nội bộ phân tích tệp `running-config` của Router/Switch Cisco theo 19 tiêu chí CIS Benchmark (SSHv2, Telnet, mật khẩu plaintext, SNMP, Port Security, DHCP Snooping, ACL).
-          - Tự động chấm điểm tuân thủ (0–100), sinh bộ lệnh CLI khắc phục tương ứng từng lỗi và xuất báo cáo HTML/JSON; kiểm thử tự động bằng `node:test`.
+          - Phân tích `running-config` Cisco qua 19 tiêu chí CIS Benchmark & NIST 800-53, chấm điểm 0–100 và so sánh cấu hình Before/After.
+          - Tự động sinh bộ lệnh hardening `.ios` sẵn sàng áp dụng và xuất báo cáo HTML/JSON (6/6 kiểm thử tự động).
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Bộ phân tích nhật ký Web & SSH (Mini-SIEM)'
         date: 2026
         location: Node.js · MITRE ATT&CK
         highlights:
-          - Viết bộ máy phân tích log Nginx/Apache và Linux OpenSSH `auth.log` với 9 luật phát hiện (SQLi, CMDi, LFI, XSS, dò tệp nhạy cảm, công cụ quét, 404 fuzzing, SSH brute-force và đăng nhập thành công sau brute-force).
-          - Cài đặt thuật toán tính điểm rủi ro theo địa chỉ IP nguồn, giao diện lọc cảnh báo theo mức độ và xuất báo cáo sự cố HTML/JSON/CSV.
+          - Phân tích log Nginx/Apache và OpenSSH (gồm ISO-8601 Ubuntu 24.04) với 9 luật phát hiện và ma trận MITRE ATT&CK Tactics.
+          - Chấm điểm rủi ro theo IP, tự động sinh luật chặn `iptables`/`ufw`/`nginx` và xuất báo cáo HTML/JSON/CSV.
       - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — Quét rò rỉ khóa bí mật trong mã nguồn'
         date: 2026
-        location: Node.js · GitHub Actions
+        location: Node.js · SARIF 2.1 · CI/CD
         highlights:
-          - Kết hợp 11 biểu thức chính quy (AWS, GitHub PAT, OpenAI, Stripe, Private Key, DB URI, JWT) với thuật toán Shannon Entropy (ngưỡng ≥ 3.85) để phát hiện khóa bị hardcode.
-          - Che giấu giá trị nhạy cảm trong báo cáo, hỗ trợ `.secretshieldignore` và tích hợp quy trình GitHub Actions trả mã thoát `2` để chặn PR khi phát hiện rò rỉ.
+          - Quét thư mục và `git diff --cached` (pre-commit) kết hợp 15 luật regex (AWS, GitHub, Azure, npm, Bearer, PEM, DB URI) với Shannon Entropy (≥ 3.85).
+          - Che giấu bí mật tự động, hỗ trợ `.secretshieldignore`, xuất chuẩn SARIF 2.1.0 và tích hợp GitHub Actions chặn PR rò rỉ.
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát tính toàn vẹn tệp tin (FIM)'
         date: 2026
         location: Node.js · SHA-256 · HMAC
         highlights:
-          - Xây dựng công cụ theo dõi thêm/sửa/xóa tệp bằng băm SHA-256; bổ sung chữ ký số HMAC-SHA256 (`timingSafeEqual`) nhằm phát hiện hành vi chỉnh sửa trái phép tệp bản chuẩn.
-          - Cài đặt cơ chế giám sát thư mục thời gian thực (`fs.watch`) và đẩy cảnh báo qua Telegram Bot API; đạt 6/6 bài kiểm thử tự động.
+          - Giám sát thêm/sửa/xóa tệp bằng SHA-256 kèm `.guardignore` và lịch sử snapshot ký số HMAC-SHA256 (`timingSafeEqual`).
+          - Theo dõi thư mục thời gian thực (`fs.watch`), cảnh báo Telegram Bot và xuất báo cáo HTML/JSON/CSV (7/7 kiểm thử).
       - name: Thiết kế và triển khai mạng doanh nghiệp 3 vùng (Inside / DMZ / Outside)
         date: 2026
         location: Cisco 2911 · 3560 · 2960

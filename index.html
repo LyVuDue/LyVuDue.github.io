@@ -277,7 +277,7 @@
           </div>
           <div class="project-meta">Node.js · Cyber Kill Chain · CEH · Defense-in-Depth · MITRE ATT&amp;CK</div>
           <p>
-            Xây dựng môi trường DMZ sandbox 2 chế độ (<code>vulnerable</code> và <code>hardened</code>) thực thi chuỗi tấn công 7 kịch bản (Recon/Fuzzing, lộ <code>.env</code>, SQLi, LFI, XSS, Brute-Force/Session Hijacking, Webshell). Tích hợp SentinelLog và GuardFolder để đối chiếu trước/sau phòng thủ (chặn 7/7 kịch bản, 22 cảnh báo SIEM) và xuất báo cáo HTML/JSON.
+            Xây dựng môi trường DMZ sandbox 2 chế độ (<code>vulnerable</code> và <code>hardened</code>) thực thi chuỗi tấn công 9 kịch bản (Recon/Fuzzing, lộ <code>.env</code>, SQLi, LFI, XSS, OS Command Injection, Brute-Force/Session, Security Headers, Webshell). Tích hợp HTTP Packet Inspector, SentinelLog và GuardFolder để đối chiếu trước/sau phòng thủ (chặn 9/9 kịch bản).
           </p>
         </article>
 
@@ -286,9 +286,9 @@
             <h3 class="project-title">NetAudit — Kiểm toán cấu hình bảo mật Cisco IOS</h3>
             <a class="project-link" href="https://github.com/LyVuDue/NetAudit" target="_blank" rel="noopener">github.com/LyVuDue/NetAudit &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · CIS Cisco IOS Benchmark · CLI &amp; Local Web UI · Unit Tests</div>
+          <div class="project-meta">Node.js · CIS Benchmark &amp; NIST 800-53 · Before/After Diff · .ios Fix Script</div>
           <p>
-            Phân tích tệp <code>running-config</code> của Router và Switch Cisco qua 19 tiêu chí bảo mật (SSHv2, Telnet, mật khẩu plaintext, SNMP, Port Security, DHCP Snooping, ACL). Chấm điểm tuân thủ từ 0–100, sinh bộ lệnh CLI khắc phục tương ứng và xuất báo cáo HTML/JSON.
+            Phân tích tệp <code>running-config</code> của Router/Switch Cisco qua 19 tiêu chí CIS &amp; NIST 800-53. Tự động chấm điểm 0–100, sinh kịch bản hardening <code>.ios</code> sẵn sàng dán vào thiết bị, so sánh cấu hình Before/After và xuất báo cáo HTML/JSON.
           </p>
         </article>
 
@@ -297,9 +297,9 @@
             <h3 class="project-title">SentinelLog — Phân tích nhật ký Web &amp; SSH (Mini-SIEM)</h3>
             <a class="project-link" href="https://github.com/LyVuDue/SentinelLog" target="_blank" rel="noopener">github.com/LyVuDue/SentinelLog &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · Nginx/Apache Log · OpenSSH auth.log · MITRE ATT&amp;CK</div>
+          <div class="project-meta">Node.js · Nginx/Apache &amp; OpenSSH · MITRE ATT&amp;CK · Auto Firewall Blocklist</div>
           <p>
-            Công cụ phân tích nhật ký đa nguồn phát hiện 9 nhóm hành vi tấn công (SQLi, CMDi, LFI, XSS, dò tệp nhạy cảm, công cụ quét tự động, 404 fuzzing, SSH brute-force và đăng nhập thành công sau brute-force). Tính điểm rủi ro theo từng IP nguồn và xuất báo cáo HTML/JSON/CSV.
+            Phân tích nhật ký đa nguồn (kể cả ISO-8601 Ubuntu 24.04) phát hiện 9 nhóm tấn công, tổng hợp ma trận MITRE ATT&amp;CK Tactics, xếp hạng điểm rủi ro theo IP và tự động sinh luật chặn <code>iptables</code>, <code>ufw</code>, <code>nginx</code>.
           </p>
         </article>
 
@@ -308,9 +308,9 @@
             <h3 class="project-title">SecretShield — Quét rò rỉ khóa bí mật trong mã nguồn</h3>
             <a class="project-link" href="https://github.com/LyVuDue/SecretShield" target="_blank" rel="noopener">github.com/LyVuDue/SecretShield &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · Shannon Entropy · GitHub Actions CI/CD</div>
+          <div class="project-meta">Node.js · 15 Rules + Shannon Entropy · SARIF 2.1.0 · Git Pre-commit</div>
           <p>
-            Quét đệ quy thư mục dự án kết hợp 11 bộ luật nhận diện (AWS, GitHub PAT, OpenAI, Stripe, Private Key PEM, DB URI, JWT) và thuật toán Shannon Entropy. Tự động che giấu chuỗi nhạy cảm trong báo cáo, hỗ trợ <code>.secretshieldignore</code> và chặn PR khi phát hiện rò rỉ.
+            Quét đệ quy thư mục và <code>git diff --cached</code> (pre-commit) kết hợp 15 bộ luật nhận diện (AWS, GitHub PAT, OpenAI, Stripe, Azure, npm, Bearer, PEM, DB URI) và Shannon Entropy. Che giấu bí mật tự động, hỗ trợ <code>.secretshieldignore</code> và xuất chuẩn SARIF 2.1.0 cho GitHub Code Scanning.
           </p>
         </article>
 
@@ -319,9 +319,9 @@
             <h3 class="project-title">GuardFolder — Giám sát tính toàn vẹn tệp tin (FIM)</h3>
             <a class="project-link" href="https://github.com/LyVuDue/GuardFolder" target="_blank" rel="noopener">github.com/LyVuDue/GuardFolder &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · SHA-256 · HMAC-SHA256 · fs.watch · Telegram Bot API</div>
+          <div class="project-meta">Node.js · SHA-256 · HMAC-SHA256 · .guardignore · fs.watch · Telegram API</div>
           <p>
-            Theo dõi phát hiện thêm, sửa, xóa tệp bằng băm SHA-256. Tệp bản chuẩn được ký chống giả mạo bằng HMAC-SHA256 (<code>timingSafeEqual</code>), tích hợp giám sát thư mục thời gian thực và gửi cảnh báo qua Telegram Bot.
+            Giám sát tính toàn vẹn tệp bằng SHA-256, hỗ trợ <code>.guardignore</code> và lịch sử snapshot ký số HMAC-SHA256 (<code>timingSafeEqual</code>). Tích hợp theo dõi thời gian thực, cảnh báo Telegram Bot và xuất báo cáo HTML/JSON/CSV.
           </p>
         </article>
 
