@@ -129,6 +129,7 @@ design:
 
 locale:
   language: english
+  present: Present
 
 settings:
   render_command:

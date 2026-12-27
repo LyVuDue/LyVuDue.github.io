@@ -6,6 +6,13 @@
   <title>Lý Vũ Duệ — An toàn Thông tin</title>
   <meta name="description" content="Lý Vũ Duệ — Sinh viên CNTT định hướng An toàn Thông tin tại HCMUTE. Bảo mật mạng, phân tích log SOC và công cụ DevSecOps.">
   <link rel="icon" type="image/png" href="avatar.png">
+  <script>
+    (function () {
+      var s = localStorage.getItem("theme");
+      var d = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", d);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,18 +26,6 @@
       --line: #e4e4e7;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root[data-theme="auto"] {
-        --bg: #0c0d10;
-        --surface: #14161b;
-        --ink: #f4f4f5;
-        --muted: #a1a1aa;
-        --subtle: #71717a;
-        --line: #27272a;
-        --accent: #60a5fa;
-        --accent-soft: #172554;
-      }
     }
     :root[data-theme="dark"] {
       --bg: #0c0d10;
