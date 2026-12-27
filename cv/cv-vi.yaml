@@ -26,32 +26,32 @@ cv:
         date: 2026
         location: Node.js · Defense-in-Depth
         highlights:
-          - Dựng DMZ sandbox 2 chế độ (`vulnerable` vs `hardened`) mô phỏng 9 kịch bản tấn công theo CEH (Recon, `.env`, SQLi, LFI, XSS, CMDi, Brute-Force/Session, Headers, Webshell) kèm HTTP Packet Inspector.
-          - Tích hợp SentinelLog và GuardFolder FIM kiểm chứng phòng thủ nhiều lớp từ 0% lên 100% (chặn 9/9 kịch bản).
-      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Kiểm toán cấu hình bảo mật Cisco IOS'
+          - 'Dựng DMZ sandbox 2 chế độ (`vulnerable` vs `hardened`) mô phỏng 11 kịch bản tấn công (CEH Web/SSH, JWT `alg: none`, Cloud Metadata SSRF `169.254.169.254`) kèm HTTP Packet Inspector.'
+          - Tích hợp SentinelLog, GuardFolder FIM và xuất MITRE ATT&CK Navigator v4.5 JSON kiểm chứng chặn 11/11 kịch bản (100%).
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Kiểm toán ngữ cảnh cấu hình bảo mật Cisco IOS'
         date: 2026
         location: Node.js · CIS & NIST 800-53
         highlights:
-          - Phân tích `running-config` Cisco qua 19 tiêu chí CIS Benchmark & NIST 800-53, chấm điểm 0–100 và so sánh cấu hình Before/After.
-          - Tự động sinh bộ lệnh hardening `.ios` sẵn sàng áp dụng và xuất báo cáo HTML/JSON (6/6 kiểm thử tự động).
+          - Phân tích ngữ cảnh `running-config` qua 21 tiêu chí CIS/NIST, phát hiện lỗi ACL mồ côi (chưa gắn `ip access-group`) và ACL Rule Shadowing (`permit any` che khuất `deny`).
+          - Hỗ trợ quét hàng loạt đa thiết bị (`--fleet`), so sánh Before/After và tự động sinh kịch bản hardening `.ios`.
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Bộ phân tích nhật ký Web & SSH (Mini-SIEM)'
         date: 2026
-        location: Node.js · MITRE ATT&CK
+        location: Node.js · Sigma · MITRE ATT&CK
         highlights:
-          - Phân tích log Nginx/Apache và OpenSSH (gồm ISO-8601 Ubuntu 24.04) với 9 luật phát hiện và ma trận MITRE ATT&CK Tactics.
-          - Chấm điểm rủi ro theo IP, tự động sinh luật chặn `iptables`/`ufw`/`nginx` và xuất báo cáo HTML/JSON/CSV.
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — Quét rò rỉ khóa bí mật trong mã nguồn'
+          - Cài đặt bộ nạp luật YAML kiểu Sigma (Log4Shell, Cloud SSRF) và tương quan cửa sổ trượt 60 giây trên log Nginx/OpenSSH nhằm triệt tiêu báo động giả dài ngày.
+          - Xuất bản đồ MITRE ATT&CK Navigator v4.5 JSON và tự động sinh luật chặn `iptables`/`ufw`/`nginx`.
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — Quét rò rỉ khóa bí mật mã nguồn & Git History'
         date: 2026
-        location: Node.js · SARIF 2.1 · CI/CD
+        location: Node.js · SARIF 2.1 · DevSecOps
         highlights:
-          - Quét thư mục và `git diff --cached` (pre-commit) kết hợp 15 luật regex (AWS, GitHub, Azure, npm, Bearer, PEM, DB URI) với Shannon Entropy (≥ 3.85).
-          - Che giấu bí mật tự động, hỗ trợ `.secretshieldignore`, xuất chuẩn SARIF 2.1.0 và tích hợp GitHub Actions chặn PR rò rỉ.
-      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát tính toàn vẹn tệp tin (FIM)'
+          - Quét thư mục, `git diff --cached` và lịch sử commit đã xóa (`git log -p`) bằng 15 luật regex + Shannon Entropy (≥ 3.85); tự động cài đặt Git `pre-commit` hook.
+          - Quản lý nợ kỹ thuật bằng SHA-256 Baseline Fingerprinting và xuất chuẩn SARIF 2.1.0 cho GitHub Code Scanning.
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát toàn vẹn tệp tin & Nhật ký Hash-Chain (FIM)'
         date: 2026
-        location: Node.js · SHA-256 · HMAC
+        location: Node.js · HMAC · DFIR
         highlights:
-          - Giám sát thêm/sửa/xóa tệp bằng SHA-256 kèm `.guardignore` và lịch sử snapshot ký số HMAC-SHA256 (`timingSafeEqual`).
-          - Theo dõi thư mục thời gian thực (`fs.watch`), cảnh báo Telegram Bot và xuất báo cáo HTML/JSON/CSV (7/7 kiểm thử).
+          - Ký số bản chuẩn bằng HMAC-SHA256 (`timingSafeEqual`), đặt bẫy Canary Honeypot phát hiện Ransomware và lưu nhật ký nối chuỗi băm SHA-256 chống xóa dấu vết.
+          - Hỗ trợ `.guardignore`, theo dõi thời gian thực (`fs.watch`) và đẩy cảnh báo tức thời qua Telegram Bot API.
       - name: Thiết kế và triển khai mạng doanh nghiệp 3 vùng (Inside / DMZ / Outside)
         date: 2026
         location: Cisco 2911 · 3560 · 2960

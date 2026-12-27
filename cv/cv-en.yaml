@@ -26,32 +26,32 @@ cv:
         date: 2026
         location: Node.js · Defense-in-Depth
         highlights:
-          - Built a dual-mode DMZ sandbox (`vulnerable` vs `hardened`) automating a 9-stage Cyber Kill Chain / CEH flow (Recon, `.env`, SQLi, LFI, XSS, CMDi, Brute-Force/Session, Headers, Webshell) with HTTP Packet Inspector.
-          - Integrated SentinelLog and GuardFolder SHA-256 FIM to validate multi-layer hardening, improving block rate from 0% to 100% (9/9 blocked).
-      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Cisco IOS Configuration Security Auditor'
+          - 'Built a dual-mode DMZ sandbox (`vulnerable` vs `hardened`) automating an 11-stage attack flow (CEH Web/SSH, JWT `alg: none` bypass, Cloud Metadata SSRF `169.254.169.254`) with HTTP Packet Inspector.'
+          - Integrated SentinelLog, GuardFolder FIM, and MITRE ATT&CK Navigator v4.5 JSON export, verifying 11/11 attacks blocked (100%).
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Stateful Cisco IOS Security Auditor'
         date: 2026
         location: Node.js · CIS & NIST 800-53
         highlights:
-          - Audited Cisco IOS/IOS-XE `running-config` files against 19 CIS & NIST 800-53 controls with 0–100 scoring and Before/After config diffing.
-          - Generated turnkey `.ios` hardening scripts and HTML/JSON reports, verified with 6 automated tests (`node:test`).
-      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Web & SSH Log Threat Detection Engine'
+          - Built a stateful `running-config` analyzer across 21 CIS & NIST 800-53 controls, detecting unbound Orphaned ACLs and ACL Rule Shadowing (`permit any` preceding `deny`).
+          - Added multi-device Fleet Batch Auditing (`--fleet`), Before/After diffing, and turnkey `.ios` hardening script generation.
+      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Sigma-Lite & Sliding-Window Mini-SIEM'
         date: 2026
-        location: Node.js · MITRE ATT&CK
+        location: Node.js · Sigma · MITRE ATT&CK
         highlights:
-          - Parsed Nginx/Apache and OpenSSH logs (including Ubuntu 24.04 ISO-8601) across 9 detection rules with a MITRE ATT&CK Tactics matrix.
-          - Built per-IP risk scoring, automated `iptables`/`ufw`/`nginx` blocklist generation, and HTML/JSON/CSV incident exports.
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — DevSecOps Secret & API Key Scanner'
+          - Implemented a Sigma-style YAML rule loader (Log4Shell, Cloud SSRF) and 60-second sliding time-window correlation across Nginx/OpenSSH logs to eliminate dispersed false positives.
+          - Exported MITRE ATT&CK Navigator v4.5 layers and automated `iptables`/`ufw`/`nginx` firewall blocklists.
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — DevSecOps Secret & Git History Scanner'
         date: 2026
-        location: Node.js · SARIF 2.1 · CI/CD
+        location: Node.js · SARIF 2.1 · DevSecOps
         highlights:
-          - Scanned repositories and `git diff --cached` (pre-commit) using 15 curated regexes (AWS, GitHub, Azure, npm, Bearer, PEM, DB URI) plus Shannon Entropy (≥ 3.85).
-          - Added secret masking, `.secretshieldignore`, SARIF 2.1.0 export for GitHub Code Scanning, and a GitHub Actions CI gate.
-      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor (FIM)'
+          - Scanned working trees, `git diff --cached`, and deleted commits in `git log -p` via 15 regexes + Shannon Entropy (≥ 3.85), with automated Git `pre-commit` hook installation.
+          - Managed legacy findings via SHA-256 Baseline Fingerprinting and exported SARIF 2.1.0 for GitHub Code Scanning.
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor & Hash-Chained DFIR Log'
         date: 2026
-        location: Node.js · SHA-256 · HMAC
+        location: Node.js · HMAC · DFIR
         highlights:
-          - Built SHA-256 integrity monitoring with `.guardignore` filtering and HMAC-SHA256 signed baseline snapshot history (`timingSafeEqual`).
-          - Added recursive real-time monitoring (`fs.watch`), Telegram Bot alerts, and HTML/JSON/CSV reports (7/7 tests passing).
+          - Signed baselines with HMAC-SHA256 (`timingSafeEqual`), deployed Canary Honeypot ransomware tripwires, and recorded events in a tamper-evident SHA-256 hash-chained audit trail.
+          - Added `.guardignore` filtering, recursive `fs.watch` real-time monitoring, and Telegram Bot alerting.
       - name: Enterprise 3-Zone Network Security Architecture (Inside / DMZ / Outside)
         date: 2026
         location: Cisco 2911 · 3560 · 2960

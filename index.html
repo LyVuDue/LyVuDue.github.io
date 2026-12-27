@@ -275,9 +275,9 @@
             <h3 class="project-title">RedBlue-Lab — Thực nghiệm Red Team vs Blue Team (Cyber Kill Chain)</h3>
             <a class="project-link" href="https://github.com/LyVuDue/RedBlue-Lab" target="_blank" rel="noopener">github.com/LyVuDue/RedBlue-Lab &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · Cyber Kill Chain · CEH · Defense-in-Depth · MITRE ATT&amp;CK</div>
+          <div class="project-meta">Node.js · 11 Stages (CEH + JWT + Cloud SSRF) · MITRE Navigator v4.5</div>
           <p>
-            Xây dựng môi trường DMZ sandbox 2 chế độ (<code>vulnerable</code> và <code>hardened</code>) thực thi chuỗi tấn công 9 kịch bản (Recon/Fuzzing, lộ <code>.env</code>, SQLi, LFI, XSS, OS Command Injection, Brute-Force/Session, Security Headers, Webshell). Tích hợp HTTP Packet Inspector, SentinelLog và GuardFolder để đối chiếu trước/sau phòng thủ (chặn 9/9 kịch bản).
+            Xây dựng DMZ sandbox 2 chế độ (<code>vulnerable</code> và <code>hardened</code>) thực thi 11 kịch bản tấn công (Recon, <code>.env</code>, SQLi, LFI, XSS, OS CMDi, Brute-Force/Session, Security Headers, JWT <code>alg: none</code>, Webshell, Cloud Metadata SSRF <code>169.254.169.254</code>). Tích hợp HTTP Packet Inspector, xuất MITRE ATT&amp;CK Navigator JSON và kiểm chứng chặn 11/11 kịch bản.
           </p>
         </article>
 
@@ -286,9 +286,9 @@
             <h3 class="project-title">NetAudit — Kiểm toán cấu hình bảo mật Cisco IOS</h3>
             <a class="project-link" href="https://github.com/LyVuDue/NetAudit" target="_blank" rel="noopener">github.com/LyVuDue/NetAudit &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · CIS Benchmark &amp; NIST 800-53 · Before/After Diff · .ios Fix Script</div>
+          <div class="project-meta">Node.js · 21 Controls (CIS &amp; NIST 800-53) · ACL Shadowing · Fleet Audit</div>
           <p>
-            Phân tích tệp <code>running-config</code> của Router/Switch Cisco qua 19 tiêu chí CIS &amp; NIST 800-53. Tự động chấm điểm 0–100, sinh kịch bản hardening <code>.ios</code> sẵn sàng dán vào thiết bị, so sánh cấu hình Before/After và xuất báo cáo HTML/JSON.
+            Phân tích ngữ cảnh <code>running-config</code> phát hiện lỗi ACL mồ côi (quên gắn <code>ip access-group</code>), ACL Rule Shadowing (<code>permit any</code> che khuất <code>deny</code>) cùng 21 tiêu chí CIS/NIST. Hỗ trợ kiểm toán hàng loạt đa thiết bị (Fleet Audit), so sánh Before/After và tự động sinh kịch bản hardening <code>.ios</code>.
           </p>
         </article>
 
@@ -297,9 +297,9 @@
             <h3 class="project-title">SentinelLog — Phân tích nhật ký Web &amp; SSH (Mini-SIEM)</h3>
             <a class="project-link" href="https://github.com/LyVuDue/SentinelLog" target="_blank" rel="noopener">github.com/LyVuDue/SentinelLog &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · Nginx/Apache &amp; OpenSSH · MITRE ATT&amp;CK · Auto Firewall Blocklist</div>
+          <div class="project-meta">Node.js · Sigma YAML · 60s Sliding Window · MITRE Navigator · Auto Blocklist</div>
           <p>
-            Phân tích nhật ký đa nguồn (kể cả ISO-8601 Ubuntu 24.04) phát hiện 9 nhóm tấn công, tổng hợp ma trận MITRE ATT&amp;CK Tactics, xếp hạng điểm rủi ro theo IP và tự động sinh luật chặn <code>iptables</code>, <code>ufw</code>, <code>nginx</code>.
+            Phân tích log Nginx/Apache và OpenSSH (BSD/ISO-8601) bằng bộ nạp luật kiểu Sigma (Log4Shell, Cloud SSRF) và tương quan cửa sổ trượt 60 giây giảm báo động giả. Xuất trực tiếp MITRE ATT&amp;CK Navigator v4.5 JSON và lệnh chặn <code>iptables</code>/<code>ufw</code>/<code>nginx</code>.
           </p>
         </article>
 
@@ -308,9 +308,9 @@
             <h3 class="project-title">SecretShield — Quét rò rỉ khóa bí mật trong mã nguồn</h3>
             <a class="project-link" href="https://github.com/LyVuDue/SecretShield" target="_blank" rel="noopener">github.com/LyVuDue/SecretShield &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · 15 Rules + Shannon Entropy · SARIF 2.1.0 · Git Pre-commit</div>
+          <div class="project-meta">Node.js · Git History (git log -p) · Pre-commit Hook · Baseline · SARIF 2.1.0</div>
           <p>
-            Quét đệ quy thư mục và <code>git diff --cached</code> (pre-commit) kết hợp 15 bộ luật nhận diện (AWS, GitHub PAT, OpenAI, Stripe, Azure, npm, Bearer, PEM, DB URI) và Shannon Entropy. Che giấu bí mật tự động, hỗ trợ <code>.secretshieldignore</code> và xuất chuẩn SARIF 2.1.0 cho GitHub Code Scanning.
+            Quét khóa rò rỉ trên cả thư mục, <code>git diff --cached</code> và lịch sử commit đã xóa (<code>git log -p</code>) bằng 15 luật regex + Shannon Entropy. Hỗ trợ cài tự động Git <code>pre-commit</code> hook, quản lý nợ kỹ thuật bằng SHA-256 Baseline Fingerprinting và xuất chuẩn SARIF 2.1.0.
           </p>
         </article>
 
@@ -319,9 +319,9 @@
             <h3 class="project-title">GuardFolder — Giám sát tính toàn vẹn tệp tin (FIM)</h3>
             <a class="project-link" href="https://github.com/LyVuDue/GuardFolder" target="_blank" rel="noopener">github.com/LyVuDue/GuardFolder &nearr;</a>
           </div>
-          <div class="project-meta">Node.js · SHA-256 · HMAC-SHA256 · .guardignore · fs.watch · Telegram API</div>
+          <div class="project-meta">Node.js · SHA-256 · HMAC-SHA256 · Hash-Chained DFIR Log · Canary Tripwire</div>
           <p>
-            Giám sát tính toàn vẹn tệp bằng SHA-256, hỗ trợ <code>.guardignore</code> và lịch sử snapshot ký số HMAC-SHA256 (<code>timingSafeEqual</code>). Tích hợp theo dõi thời gian thực, cảnh báo Telegram Bot và xuất báo cáo HTML/JSON/CSV.
+            Giám sát toàn vẹn tệp kèm bẫy Canary Honeypot chống Ransomware và nhật ký điều tra nối chuỗi băm SHA-256 (phát hiện hành vi xóa/sửa dòng log). Bản chuẩn được ký số HMAC-SHA256 (<code>timingSafeEqual</code>), hỗ trợ <code>.guardignore</code> và cảnh báo Telegram Bot.
           </p>
         </article>
 
