@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: Lý Vũ Duệ
+  headline: Sinh viên An toàn Thông tin — Thực tập sinh SOC / Bảo mật Mạng
+  location: TP. Hồ Chí Minh, Việt Nam
+  email: lyvudue@gmail.com
+  phone: '+84356163117'
+  website: https://lyvudue.github.io
+  social_networks:
+    - network: GitHub
+      username: LyVuDue
+  sections:
+    Mục tiêu nghề nghiệp:
+      - Sinh viên Khoa Công nghệ Thông tin tại HCMUTE, định hướng An toàn Thông tin (Bảo mật Mạng, SOC/Blue Team và DevSecOps). Tìm kiếm cơ hội thực tập để áp dụng kỹ năng kiểm toán cấu hình mạng Cisco, phân tích nhật ký sự cố và tự động hóa kiểm tra bảo mật vào hệ thống thực tế.
+    Học vấn:
+      - institution: Trường Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE)
+        area: Công nghệ Thông tin (MSSV 24162016)
+        degree: Kỹ sư
+        start_date: 2024-09
+        end_date: present
+        location: TP. Hồ Chí Minh
+        highlights:
+          - 'Các học phần liên quan: An ninh mạng máy tính (ADNT330580), Mạng máy tính, Hệ điều hành Linux, Lập trình hệ thống.'
+    Dự án thực hành:
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Kiểm toán cấu hình bảo mật Cisco IOS'
+        date: 2026
+        location: Node.js · CIS Benchmark
+        highlights:
+          - Xây dựng công cụ CLI và giao diện Web nội bộ phân tích tệp `running-config` của Router/Switch Cisco theo 19 tiêu chí CIS Benchmark (SSHv2, Telnet, mật khẩu plaintext, SNMP, Port Security, DHCP Snooping, ACL).
+          - Tự động chấm điểm tuân thủ (0–100), sinh bộ lệnh CLI khắc phục tương ứng từng lỗi và xuất báo cáo HTML/JSON; kiểm thử tự động bằng `node:test`.
+      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Bộ phân tích nhật ký Web & SSH (Mini-SIEM)'
+        date: 2026
+        location: Node.js · MITRE ATT&CK
+        highlights:
+          - Viết bộ máy phân tích log Nginx/Apache và Linux OpenSSH `auth.log` với 9 luật phát hiện (SQLi, CMDi, LFI, XSS, dò tệp nhạy cảm, công cụ quét, 404 fuzzing, SSH brute-force và đăng nhập thành công sau brute-force).
+          - Cài đặt thuật toán tính điểm rủi ro theo địa chỉ IP nguồn, giao diện lọc cảnh báo theo mức độ và xuất báo cáo sự cố HTML/JSON/CSV.
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — Quét rò rỉ khóa bí mật trong mã nguồn'
+        date: 2026
+        location: Node.js · GitHub Actions
+        highlights:
+          - Kết hợp 11 biểu thức chính quy (AWS, GitHub PAT, OpenAI, Stripe, Private Key, DB URI, JWT) với thuật toán Shannon Entropy (ngưỡng >= 3.85) để phát hiện khóa bị hardcode.
+          - Che giấu giá trị nhạy cảm trong báo cáo, hỗ trợ `.secretshieldignore` và tích hợp quy trình GitHub Actions trả mã thoát `2` để chặn PR khi phát hiện rò rỉ.
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát tính toàn vẹn tệp tin (FIM)'
+        date: 2026
+        location: Node.js · SHA-256 · HMAC
+        highlights:
+          - Xây dựng công cụ theo dõi thêm/sửa/xóa tệp bằng băm SHA-256; bổ sung chữ ký số HMAC-SHA256 (`timingSafeEqual`) nhằm phát hiện hành vi chỉnh sửa trái phép tệp bản chuẩn.
+          - Cài đặt cơ chế giám sát thư mục thời gian thực (`fs.watch`) và đẩy cảnh báo qua Telegram Bot API; đạt 6/6 bài kiểm thử tự động.
+      - name: Thiết kế và triển khai mạng doanh nghiệp 3 vùng (Inside / DMZ / Outside)
+        date: 2026
+        location: Cisco 2911 · 3560 · 2960
+        highlights:
+          - Triển khai kiến trúc mạng `congty.ute` gồm 4 VLAN (ADMIN, STAFF, DMZ, SERVER), LACP EtherChannel, Split-DNS, Static NAT/PAT và Extended ACL (110/120/130) cô lập vùng DMZ.
+          - Kiểm chứng trên thiết bị Cisco thật tại phòng máy COM6 cùng Port Security (sticky) và DHCP Snooping ngăn máy chủ DHCP giả mạo.
+    Kỹ năng chuyên môn:
+      - label: Bảo mật mạng
+        details: Cisco IOS/IOS-XE, VLAN/Trunk, LACP, Inter-VLAN Routing, NAT/PAT, Extended ACL, Port Security, DHCP Snooping, Wireshark.
+      - label: Phòng thủ & SOC
+        details: Phân tích log (Nginx/Apache, Linux auth.log), ánh xạ MITRE ATT&CK, CIS Hardening, File Integrity Monitoring (FIM).
+      - label: Lập trình & DevSecOps
+        details: JavaScript (Node.js), Python, Git/GitHub, GitHub Actions CI/CD, PowerShell, Bash, Unit Testing (`node:test`).
+      - label: Hệ thống & Lab
+        details: Linux (Ubuntu, Kali), Windows PowerShell, VMware Workstation, PNETLab, Cisco Packet Tracer.
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.1cm
+    bottom_margin: 1.1cm
+    left_margin: 1.3cm
+    right_margin: 1.3cm
+    show_footer: false
+    show_top_note: false
+  colors:
+    body: rgb(20, 24, 31)
+    name: rgb(15, 23, 42)
+    headline: rgb(71, 85, 105)
+    connections: rgb(51, 65, 85)
+    section_titles: rgb(15, 23, 42)
+    links: rgb(15, 76, 129)
+  typography:
+    line_spacing: 0.48em
+    alignment: left
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
+    font_size:
+      body: 9.2pt
+      name: 21pt
+      headline: 9.8pt
+      connections: 8.8pt
+      section_titles: 1.12em
+  header:
+    alignment: left
+    space_below_name: 0.15cm
+    space_below_headline: 0.2cm
+    space_below_connections: 0.3cm
+    connections:
+      phone_number_format: national
+      hyperlink: true
+      show_icons: false
+      separator: '  |  '
+      space_between_connections: 0.25cm
+  section_titles:
+    type: with_full_line
+    line_thickness: 0.6pt
+    space_above: 0.32cm
+    space_below: 0.16cm
+  sections:
+    space_between_regular_entries: 0.45em
+    space_between_text_based_entries: 0.22em
+  entries:
+    date_and_location_width: 4.3cm
+    side_space: 0cm
+    highlights:
+      space_left: 0.15cm
+      space_between_items: 0.08cm
+
+locale:
+  language: english
+  present: Hiện tại
+  month_abbreviations:
+    - Th1
+    - Th2
+    - Th3
+    - Th4
+    - Th5
+    - Th6
+    - Th7
+    - Th8
+    - Th9
+    - Th10
+    - Th11
+    - Th12
+
+settings:
+  render_command:
+    output_folder: out/vi
+    typst_path: out/vi/cv-vi.typ
+    pdf_path: ../CV-LyVuDue-VI.pdf
+    png_path: out/vi/page.png
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_typst: false
+  pdf_title: Ly Vu Due - CV (VI)

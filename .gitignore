@@ -1,0 +1,4 @@
+.agents/
+cv/out/
+*.log
+.DS_Store

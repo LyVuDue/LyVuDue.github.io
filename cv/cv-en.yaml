@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: Ly Vu Due
+  headline: Information Security Undergraduate — SOC / Network Security Intern
+  location: Ho Chi Minh City, Vietnam
+  email: lyvudue@gmail.com
+  phone: '+84356163117'
+  website: https://lyvudue.github.io
+  social_networks:
+    - network: GitHub
+      username: LyVuDue
+  sections:
+    Summary:
+      - Information Technology undergraduate at HCMUTE focusing on Network Security, Blue Team defense, and DevSecOps automation. Seeking a Cybersecurity / SOC Intern role to apply Cisco configuration auditing, log threat analysis, and security tooling in production environments.
+    Education:
+      - institution: Ho Chi Minh City University of Technology and Education (HCMUTE)
+        area: B.S. in Information Technology (Student ID 24162016)
+        degree: B.Eng.
+        start_date: 2024-09
+        end_date: present
+        location: Ho Chi Minh City
+        highlights:
+          - 'Relevant coursework: Network Security (ADNT330580), Computer Networks, Linux Administration, Systems Programming.'
+    Selected Projects:
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Cisco IOS Configuration Security Auditor'
+        date: 2026
+        location: Node.js · CIS Benchmark
+        highlights:
+          - Built a zero-dependency CLI and local web auditor evaluating Cisco IOS/IOS-XE `running-config` files against 19 CIS controls (SSHv2, Telnet, plaintext secrets, SNMP, Port Security, DHCP Snooping, ACLs).
+          - Implemented 0–100 compliance scoring, automated IOS CLI remediation snippets, HTML/JSON reports, and automated unit tests (`node:test`).
+      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Web & SSH Log Threat Detection Engine'
+        date: 2026
+        location: Node.js · MITRE ATT&CK
+        highlights:
+          - Developed a multi-source parser for Nginx/Apache access logs and Linux OpenSSH `auth.log` covering 9 detection rules (SQLi, CMDi, LFI, XSS, sensitive probing, scanners, 404 fuzzing, SSH brute-force and compromise).
+          - Implemented per-IP risk scoring, severity filtering dashboard, and HTML/JSON/CSV incident report exports.
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — DevSecOps Secret & API Key Scanner'
+        date: 2026
+        location: Node.js · GitHub Actions
+        highlights:
+          - Combined 11 high-signal regex detectors (AWS, GitHub PAT, OpenAI, Stripe, PEM keys, DB URIs, JWT) with Shannon Entropy heuristics (>= 3.85) to flag hardcoded credentials.
+          - Added automatic secret masking, `.secretshieldignore` suppression, and a GitHub Actions CI gate returning exit code `2` on detected leaks.
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor (FIM)'
+        date: 2026
+        location: Node.js · SHA-256 · HMAC
+        highlights:
+          - Hardened a SHA-256 directory integrity monitor with HMAC-SHA256 baseline signing (`crypto.timingSafeEqual`) to detect baseline tampering.
+          - Added recursive real-time file monitoring (`fs.watch`) and Telegram Bot API alerting, verified with 6 automated tests.
+      - name: Enterprise 3-Zone Network Security Architecture (Inside / DMZ / Outside)
+        date: 2026
+        location: Cisco 2911 · 3560 · 2960
+        highlights:
+          - Designed and deployed the `congty.ute` topology with 4 VLANs (ADMIN, STAFF, DMZ, SERVER), LACP EtherChannel, Split-DNS, Static NAT/PAT, and Extended ACLs (110/120/130) isolating DMZ traffic.
+          - Validated on physical Cisco lab hardware with sticky Port Security and DHCP Snooping against rogue DHCP servers.
+    Technical Skills:
+      - label: Network Security
+        details: Cisco IOS/IOS-XE, VLAN/Trunk, LACP, Inter-VLAN Routing, NAT/PAT, Extended ACLs, Port Security, DHCP Snooping, Wireshark.
+      - label: SOC & Blue Team
+        details: Log Analysis (Nginx/Apache, Linux auth.log), MITRE ATT&CK Mapping, CIS Hardening, File Integrity Monitoring (FIM).
+      - label: DevSecOps & Code
+        details: JavaScript (Node.js), Python, Git/GitHub, GitHub Actions CI/CD, PowerShell, Bash, Unit Testing (`node:test`).
+      - label: Systems & Labs
+        details: Linux (Ubuntu, Kali), Windows PowerShell, VMware Workstation, PNETLab, Cisco Packet Tracer.
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.1cm
+    bottom_margin: 1.1cm
+    left_margin: 1.3cm
+    right_margin: 1.3cm
+    show_footer: false
+    show_top_note: false
+  colors:
+    body: rgb(20, 24, 31)
+    name: rgb(15, 23, 42)
+    headline: rgb(71, 85, 105)
+    connections: rgb(51, 65, 85)
+    section_titles: rgb(15, 23, 42)
+    links: rgb(15, 76, 129)
+  typography:
+    line_spacing: 0.48em
+    alignment: left
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
+    font_size:
+      body: 9.2pt
+      name: 21pt
+      headline: 9.8pt
+      connections: 8.8pt
+      section_titles: 1.12em
+  header:
+    alignment: left
+    space_below_name: 0.15cm
+    space_below_headline: 0.2cm
+    space_below_connections: 0.3cm
+    connections:
+      phone_number_format: international
+      hyperlink: true
+      show_icons: false
+      separator: '  |  '
+      space_between_connections: 0.25cm
+  section_titles:
+    type: with_full_line
+    line_thickness: 0.6pt
+    space_above: 0.32cm
+    space_below: 0.16cm
+  sections:
+    space_between_regular_entries: 0.45em
+    space_between_text_based_entries: 0.22em
+  entries:
+    date_and_location_width: 4.3cm
+    side_space: 0cm
+    highlights:
+      space_left: 0.15cm
+      space_between_items: 0.08cm
+
+locale:
+  language: english
+
+settings:
+  render_command:
+    output_folder: out/en
+    typst_path: out/en/cv-en.typ
+    pdf_path: ../CV-LyVuDue-EN.pdf
+    png_path: out/en/page.png
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_typst: false
+  pdf_title: Ly Vu Due - CV (EN)
