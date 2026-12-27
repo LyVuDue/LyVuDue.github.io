@@ -14,7 +14,7 @@ cv:
       - Information Technology undergraduate at HCMUTE focusing on Network Security, Blue Team defense, and DevSecOps automation. Seeking a Cybersecurity / SOC Intern role to apply Cisco configuration auditing, log threat analysis, and security tooling in production environments.
     Education:
       - institution: Ho Chi Minh City University of Technology and Education (HCMUTE)
-        area: B.S. in Information Technology (Student ID 24162016)
+        area: Information Technology (Student ID 24162016)
         degree: B.Eng.
         start_date: 2024-09
         end_date: present
@@ -44,7 +44,7 @@ cv:
         date: 2026
         location: Node.js · GitHub Actions
         highlights:
-          - Combined 11 high-signal regex detectors (AWS, GitHub PAT, OpenAI, Stripe, PEM keys, DB URIs, JWT) with Shannon Entropy heuristics (>= 3.85) to flag hardcoded credentials.
+          - Combined 11 high-signal regex detectors (AWS, GitHub PAT, OpenAI, Stripe, PEM keys, DB URIs, JWT) with Shannon Entropy heuristics (≥ 3.85) to flag hardcoded credentials.
           - Added automatic secret masking, `.secretshieldignore` suppression, and a GitHub Actions CI gate returning exit code `2` on detected leaks.
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor (FIM)'
         date: 2026
@@ -109,6 +109,7 @@ design:
       phone_number_format: international
       hyperlink: true
       show_icons: false
+      display_urls_instead_of_usernames: true
       separator: '  |  '
       space_between_connections: 0.25cm
   section_titles:

@@ -44,7 +44,7 @@ cv:
         date: 2026
         location: Node.js · GitHub Actions
         highlights:
-          - Kết hợp 11 biểu thức chính quy (AWS, GitHub PAT, OpenAI, Stripe, Private Key, DB URI, JWT) với thuật toán Shannon Entropy (ngưỡng >= 3.85) để phát hiện khóa bị hardcode.
+          - Kết hợp 11 biểu thức chính quy (AWS, GitHub PAT, OpenAI, Stripe, Private Key, DB URI, JWT) với thuật toán Shannon Entropy (ngưỡng ≥ 3.85) để phát hiện khóa bị hardcode.
           - Che giấu giá trị nhạy cảm trong báo cáo, hỗ trợ `.secretshieldignore` và tích hợp quy trình GitHub Actions trả mã thoát `2` để chặn PR khi phát hiện rò rỉ.
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát tính toàn vẹn tệp tin (FIM)'
         date: 2026
@@ -109,6 +109,7 @@ design:
       phone_number_format: national
       hyperlink: true
       show_icons: false
+      display_urls_instead_of_usernames: true
       separator: '  |  '
       space_between_connections: 0.25cm
   section_titles:
