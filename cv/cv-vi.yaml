@@ -68,7 +68,7 @@ cv:
 
       - name: Mạng doanh nghiệp 3 vùng
         stack: Cisco IOS, VLAN, LACP, NAT, Extended ACL
-        repo: '*Phòng lab COM6 HCMUTE, 2026*'
+        repo: Phòng lab COM6 HCMUTE, 2026
         highlights:
           - Thiết kế và cấu hình hệ thống mạng congty.ute (Inside / DMZ / Outside) gồm 4 VLAN, gộp kênh LACP EtherChannel, chuyển tiếp DHCP Relay, Split-DNS, Static NAT công bố dịch vụ Web/Mail vùng DMZ và PAT cho mạng nội bộ.
           - Thiết lập bộ Extended ACL 110/120/130 cô lập vùng DMZ không cho khởi tạo kết nối ngược vào mạng LAN; đấu nối kiểm thử thực tế trên tủ thiết bị Cisco tại phòng máy cùng Port Security (sticky MAC) và DHCP Snooping chặn máy chủ DHCP giả mạo.

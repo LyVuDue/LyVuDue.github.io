@@ -68,7 +68,7 @@ cv:
 
       - name: 3-Zone Enterprise Network
         stack: Cisco IOS, VLAN, LACP, NAT, Extended ACLs
-        repo: '*HCMUTE COM6 Lab, 2026*'
+        repo: HCMUTE COM6 Lab, 2026
         highlights:
           - Configured the congty.ute topology (Inside / DMZ / Outside) across 4 VLANs with LACP EtherChannel trunking, DHCP Relay, Split-DNS, Static NAT for public DMZ Web/Mail servers, and PAT for internal LAN hosts.
           - Enforced one-way DMZ isolation using Extended ACLs (110/120/130) to block inbound lateral movement into internal VLANs, and verified sticky Port Security and DHCP Snooping on physical Cisco rack hardware.
