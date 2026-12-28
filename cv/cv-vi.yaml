@@ -17,62 +17,53 @@ cv:
         start_date: 2024-09
         end_date: present
         location: TP. Hồ Chí Minh
-        highlights:
-          - 'Môn chuyên ngành đã học: Mạng máy tính nâng cao (ADNT330580), Tấn công và phòng thủ mạng, Hệ điều hành Linux, Lập trình hệ thống.'
 
     KỸ NĂNG:
       - label: Mạng & Hạ tầng
-        details: Cisco IOS/IOS-XE, chia VLAN, Trunk 802.1Q, LACP EtherChannel, định tuyến Inter-VLAN, Static NAT/PAT, Extended ACL, Port Security, DHCP Snooping, bắt gói tin Wireshark.
+        details: Cisco IOS/IOS-XE, VLAN, Trunk 802.1Q, LACP EtherChannel, định tuyến Inter-VLAN, Static NAT/PAT, Extended ACL, Port Security, DHCP Snooping, Wireshark
       - label: SOC & Blue Team
-        details: Đọc và phân tích access log Nginx/Apache, Linux auth.log (OpenSSH), viết rule phát hiện dạng Sigma YAML, đối chiếu MITRE ATT&CK và CIS Benchmark, giám sát toàn vẹn file (FIM).
+        details: Phân tích access log Nginx/Apache và Linux auth.log (OpenSSH), viết rule dạng Sigma YAML, đối chiếu MITRE ATT&CK và CIS Benchmark, giám sát toàn vẹn file (FIM)
       - label: Code & Tự động hóa
-        details: JavaScript (Node.js thuần), Python, Bash, PowerShell, Git, GitHub Actions CI, viết unit test với node:test.
+        details: JavaScript (Node.js thuần), Python, Bash, PowerShell, Git, GitHub Actions CI, viết unit test với node:test
       - label: Môi trường Lab
-        details: Ubuntu Server, Kali Linux, Windows, VMware Workstation, PNETLab, Cisco Packet Tracer.
+        details: Ubuntu Server, Kali Linux, Windows, VMware Workstation, PNETLab, Packet Tracer
 
-    ĐỒ ÁN & CÔNG CỤ TỰ VIẾT:
-      - name: Mạng doanh nghiệp 3 vùng
-        stack: Cisco IOS, VLAN, LACP, NAT, ACL
-        repo: Đồ án ADNT330580 · Lab COM6
+    ĐỒ ÁN & CÔNG CỤ:
+      - name: Mạng 3 vùng DMZ
+        stack: Cisco 1841 / 2950 / 3560, VLAN, LACP, Static NAT/PAT, Extended ACL
+        repo: ADNT330580 (Lab COM6)
         highlights:
-          - Dựng mô hình mạng congty.ute (Inside / DMZ / Outside) gồm 4 VLAN (ADMIN, STAFF, DMZ, SERVER), gộp đường trục LACP EtherChannel, cấu hình DHCP Relay, Split-DNS, Static NAT cho Web/Mail server vùng DMZ và PAT ra Internet.
-          - Viết bộ Extended ACL 110/120/130 khóa chiều từ DMZ kết nối ngược vào LAN nội bộ, kết hợp Port Security (sticky MAC) và DHCP Snooping chống cắm DHCP server giả trên tủ Cisco 1841/2950/3560 tại phòng máy COM6.
+          - Dựng mô hình mạng congty.ute (Inside, DMZ, Outside) gồm 4 VLAN, gộp kênh LACP EtherChannel, cấu hình DHCP Relay, Split-DNS và Static NAT cho Web/Mail server vùng DMZ. Áp bộ Extended ACL 110/120/130 khóa chiều từ DMZ kết nối ngược vào LAN nội bộ, đấu nối kiểm thử thực tế Port Security (sticky MAC) và DHCP Snooping trên tủ thiết bị Cisco tại phòng COM6.
 
       - name: '[NetAudit](https://github.com/LyVuDue/NetAudit)'
-        stack: Node.js, Cisco IOS Config, CIS Benchmark
+        stack: Node.js, Cisco IOS Config, CIS Benchmark & NIST 800-53
         repo: '[LyVuDue/NetAudit](https://github.com/LyVuDue/NetAudit)'
         highlights:
-          - Công cụ đọc file show running-config theo từng block (Global, Interface, Line VTY, ACL) để kiểm tra 21 lỗi cấu hình bảo mật thường gặp trên Router/Switch Cisco (quên tắt Telnet, thiếu SSHv2, SNMP public, cổng access chưa bật Port Security...).
-          - Tự phát hiện ACL viết xong nhưng quên gắn vào interface/VTY (Orphaned ACL) và lỗi đặt dòng permit ip any any nằm đè lên trên dòng deny (ACL Shadowing).
-          - Hỗ trợ quét một lúc cả thư mục nhiều thiết bị, so sánh điểm trước/sau khi sửa và xuất sẵn file lệnh .ios để dán lại vào CLI.
+          - Đọc file show running-config theo từng block (Global, Interface, Line VTY, ACL) để kiểm tra 21 lỗi cấu hình trên Router/Switch Cisco, bắt cả lỗi quên gắn ACL vào cổng (Orphaned ACL) và lỗi đặt permit ip any any nằm đè lên dòng deny. Hỗ trợ quét hàng loạt thư mục nhiều thiết bị, so sánh điểm trước/sau khi sửa và xuất sẵn file lệnh .ios để dán vào CLI.
 
       - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
-        stack: Node.js, Web/Cloud Security, MITRE ATT&CK
+        stack: Node.js, Web & Cloud Security, MITRE ATT&CK Navigator
         repo: '[LyVuDue/RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
         highlights:
-          - Tự dựng web server mục tiêu chạy local (127.0.0.1) có 2 chế độ lỗi và đã vá để chạy thử 11 đòn tấn công thực tế như lộ file .env, SQLi, Command Injection, leo thang quyền qua JWT alg:none, upload webshell và SSRF đọc khóa Cloud Metadata (169.254.169.254).
-          - Viết bộ lọc chặn bypass SSRF qua IP dạng số thập phân 32-bit hoặc IPv6 loopback, khóa cứng chữ ký JWT HS256 (timingSafeEqual) và làm giao diện soi trực tiếp gói HTTP request/response trước và sau khi vá.
+          - Tự dựng web server mục tiêu chạy local (127.0.0.1) gồm 2 chế độ lỗi và đã vá để chạy thử 11 kịch bản tấn công như lộ file .env, SQLi, Command Injection, leo thang quyền qua JWT alg:none và SSRF đọc khóa Cloud Metadata (169.254.169.254). Xử lý chặn bypass SSRF qua IP dạng thập phân 32-bit và IPv6 loopback, khóa chữ ký JWT HS256 (timingSafeEqual) kèm giao diện soi gói HTTP trước và sau khi vá.
 
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog)'
-        stack: Node.js, Log Parsing, Sigma YAML
+        stack: Node.js, Nginx & OpenSSH Log Parsing, Sigma YAML
         repo: '[LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
         highlights:
-          - Đọc log Nginx/Apache và OpenSSH (cả IPv4/IPv6, log BSD cũ và chuẩn ISO-8601 trên Ubuntu 24.04), xử lý payload mã hóa URL 2 lớp để bắt SQLi, LFI, XSS, Log4Shell.
-          - Dùng cửa sổ trượt 60 giây để bắt đúng các đợt brute-force SSH hoặc dò thư mục dồn dập thay vì báo nhầm khi người dùng gõ sai mật khẩu rải rác nhiều ngày, đồng thời sinh sẵn lệnh chặn cho iptables/ip6tables, ufw và nginx.
+          - Phân tích log Nginx/Apache và OpenSSH (cả IPv4/IPv6 và chuẩn ISO-8601 trên Ubuntu 24.04), giải mã URL 2 lớp để bắt SQLi, LFI, XSS, Log4Shell. Dùng cửa sổ trượt 60 giây để bắt các đợt brute-force SSH dồn dập mà không báo nhầm khi người dùng gõ sai rải rác, đồng thời sinh sẵn lệnh chặn cho iptables/ip6tables, ufw và nginx.
 
       - name: '[SecretShield](https://github.com/LyVuDue/SecretShield)'
-        stack: Node.js, Git Hooks, SARIF 2.1.0
+        stack: Node.js, Git History & Pre-commit Hook, SARIF 2.1.0
         repo: '[LyVuDue/SecretShield](https://github.com/LyVuDue/SecretShield)'
         highlights:
-          - Quét API key, token, chuỗi kết nối DB bị lộ trong thư mục code, git staged diff và cả các commit cũ đã xóa trong git log -p bằng 15 mẫu regex kết hợp tính Shannon Entropy (≥ 3.85).
-          - Lọc bỏ các dòng gán biến thông thường trong code (như req.body.password) để không báo nhầm khi quét chung với file .env, kèm lệnh cài nhanh Git pre-commit hook và xuất file SARIF cho GitHub Actions.
+          - Quét API key, token, chuỗi kết nối DB bị lộ trong thư mục code, git staged diff và các commit cũ đã xóa trong git log -p bằng 15 mẫu regex kết hợp Shannon Entropy (≥ 3.85). Tự lọc bỏ các dòng gán biến thông thường trong code (như req.body.password) khi quét chung với file .env, hỗ trợ cài nhanh Git pre-commit hook và xuất file SARIF cho GitHub Actions.
 
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
-        stack: Node.js, SHA-256, HMAC, Telegram Bot
+        stack: Node.js, SHA-256, HMAC-SHA256, Telegram Bot API
         repo: '[LyVuDue/GuardFolder](https://github.com/LyVuDue/GuardFolder)'
         highlights:
-          - Theo dõi file bị thêm, sửa, xóa trong thư mục bằng SHA-256 và ký khóa file baseline bằng HMAC-SHA256 để phát hiện ngay nếu kẻ xâm nhập sửa trộm chính file baseline.
-          - Tạo file bẫy Canary cảnh báo sớm khi bị mã hóa hàng loạt, ghi log nối chuỗi băm SHA-256 chống xóa dòng nhật ký và bắn cảnh báo về điện thoại qua Telegram.
+          - Giám sát file bị thêm, sửa, xóa bằng SHA-256 và ký khóa file baseline bằng HMAC-SHA256 để phát hiện ngay nếu kẻ xâm nhập sửa trộm chính file baseline. Kèm tính năng tạo file bẫy Canary cảnh báo sớm khi bị mã hóa hàng loạt, ghi log nối chuỗi băm SHA-256 chống xóa dòng nhật ký và bắn thông báo qua Telegram.
 
 design:
   theme: classic
