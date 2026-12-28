@@ -1,131 +1,158 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Ly Vu Due
-  headline: Information Security Undergraduate — SOC / Network Security Intern
+  headline: Cybersecurity & SOC Intern
   location: Ho Chi Minh City, Vietnam
-  email: lyvudue@gmail.com
   phone: '+84356163117'
+  email: lyvudue@gmail.com
   website: https://lyvudue.github.io
   social_networks:
     - network: GitHub
       username: LyVuDue
   sections:
-    Summary:
-      - Information Technology undergraduate at HCMUTE focusing on Network Security, Blue Team defense, and DevSecOps automation. Seeking a Cybersecurity / SOC Intern role to apply Cisco configuration auditing, log threat analysis, and security tooling in production environments.
-    Education:
+    EDUCATION:
       - institution: Ho Chi Minh City University of Technology and Education (HCMUTE)
         area: Information Technology (Student ID 24162016)
         degree: B.Eng.
         start_date: 2024-09
         end_date: present
-        location: Ho Chi Minh City
+        location: Ho Chi Minh City, Vietnam
         highlights:
-          - 'Relevant coursework: Advanced Computer Networks (ADNT330580), Network Attack & Defense, Linux Administration, Systems Programming.'
-    Selected Projects:
-      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab) — Red Team vs Blue Team Enterprise Simulation'
-        date: 2026
-        location: Node.js · Defense-in-Depth
-        highlights:
-          - 'Built a dual-mode DMZ sandbox (`vulnerable` vs `hardened`) automating an 11-stage attack flow (CEH Web/SSH, JWT `alg: none` bypass, Cloud Metadata SSRF `169.254.169.254`) with HTTP Packet Inspector.'
-          - Integrated SentinelLog, GuardFolder FIM, and MITRE ATT&CK Navigator v4.5 JSON export, verifying 11/11 attacks blocked (100%).
-      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Stateful Cisco IOS Security Auditor'
-        date: 2026
-        location: Node.js · CIS & NIST 800-53
-        highlights:
-          - Built a stateful `running-config` analyzer across 21 CIS & NIST 800-53 controls, detecting unbound Orphaned ACLs and ACL Rule Shadowing (`permit any` preceding `deny`).
-          - Added multi-device Fleet Batch Auditing (`--fleet`), Before/After diffing, and turnkey `.ios` hardening script generation.
-      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Sigma-Lite & Sliding-Window Mini-SIEM'
-        date: 2026
-        location: Node.js · Sigma · MITRE ATT&CK
-        highlights:
-          - Implemented a Sigma-style YAML rule loader (Log4Shell, Cloud SSRF) and 60-second sliding time-window correlation across Nginx/OpenSSH logs to eliminate dispersed false positives.
-          - Exported MITRE ATT&CK Navigator v4.5 layers and automated `iptables`/`ufw`/`nginx` firewall blocklists.
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — DevSecOps Secret & Git History Scanner'
-        date: 2026
-        location: Node.js · SARIF 2.1 · DevSecOps
-        highlights:
-          - Scanned working trees, `git diff --cached`, and deleted commits in `git log -p` via 15 regexes + Shannon Entropy (≥ 3.85), with automated Git `pre-commit` hook installation.
-          - Managed legacy findings via SHA-256 Baseline Fingerprinting and exported SARIF 2.1.0 for GitHub Code Scanning.
-      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — File Integrity Monitor & Hash-Chained DFIR Log'
-        date: 2026
-        location: Node.js · HMAC · DFIR
-        highlights:
-          - Signed baselines with HMAC-SHA256 (`timingSafeEqual`), deployed Canary Honeypot ransomware tripwires, and recorded events in a tamper-evident SHA-256 hash-chained audit trail.
-          - Added `.guardignore` filtering, recursive `fs.watch` real-time monitoring, and Telegram Bot alerting.
-      - name: Enterprise 3-Zone Network Security Architecture (Inside / DMZ / Outside)
-        date: 2026
-        location: Cisco 2911 · 3560 · 2960
-        highlights:
-          - Designed and deployed the `congty.ute` topology with 4 VLANs (ADMIN, STAFF, DMZ, SERVER), LACP EtherChannel, Split-DNS, Static NAT/PAT, and Extended ACLs (110/120/130) isolating DMZ traffic.
-          - Validated on physical Cisco lab hardware with sticky Port Security and DHCP Snooping against rogue DHCP servers.
-    Technical Skills:
+          - 'Relevant coursework: Advanced Computer Networks (ADNT330580), Network Attack & Defense, Linux System Administration, Systems Programming.'
+
+    TECHNICAL SKILLS:
       - label: Network Security
-        details: Cisco IOS/IOS-XE, VLAN/Trunk, LACP, Inter-VLAN Routing, NAT/PAT, Extended ACLs, Port Security, DHCP Snooping, Wireshark.
-      - label: SOC & Blue Team
-        details: Log Analysis (Nginx/Apache, Linux auth.log), MITRE ATT&CK Mapping, CIS Hardening, File Integrity Monitoring (FIM).
-      - label: DevSecOps & Code
-        details: JavaScript (Node.js), Python, Git/GitHub, GitHub Actions CI/CD, PowerShell, Bash, Unit Testing (`node:test`).
-      - label: Systems & Labs
-        details: Linux (Ubuntu, Kali), Windows PowerShell, VMware Workstation, PNETLab, Cisco Packet Tracer.
+        details: Cisco IOS/IOS-XE, VLAN/802.1Q, LACP EtherChannel, Inter-VLAN Routing, Static NAT/PAT, Extended ACLs, Port Security, DHCP Snooping, packet capture & analysis with Wireshark.
+      - label: Blue Team & SOC
+        details: Nginx/Apache and Linux OpenSSH (auth.log) log analysis, Sigma-style YAML detection rules, MITRE ATT&CK mapping, CIS Benchmark & NIST 800-53 auditing, File Integrity Monitoring (FIM).
+      - label: Software & DevSecOps
+        details: JavaScript (Node.js), Python, Bash, PowerShell, Git, GitHub Actions CI/CD, SARIF 2.1.0 reporting, automated unit testing.
+      - label: Systems & Lab Stack
+        details: Linux (Ubuntu Server, Kali), Windows, VMware Workstation, PNETLab, Cisco Packet Tracer.
+
+    TECHNICAL PROJECTS:
+      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
+        stack: Node.js, HTTP Security, MITRE ATT&CK
+        repo: '[github.com/LyVuDue/RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
+        highlights:
+          - 'Built a local loopback DMZ target server with vulnerable and hardened modes to test 11 attack scenarios end-to-end: exposed .env files, SQLi, Path Traversal, Reflected XSS, OS Command Injection, credential brute-force, JWT alg:none bypass, webshell upload, and Cloud Metadata SSRF (169.254.169.254).'
+          - Implemented application-layer defenses including constant-time HS256 JWT verification, SSRF filtering against 32-bit decimal IPs and IPv6 loopback, CSP headers, and login rate limiting; added side-by-side HTTP trace inspection and MITRE ATT&CK Navigator v4.5 JSON export.
+
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit)'
+        stack: Node.js, Cisco IOS/IOS-XE, CIS & NIST 800-53
+        repo: '[github.com/LyVuDue/NetAudit](https://github.com/LyVuDue/NetAudit)'
+        highlights:
+          - Wrote a context-aware configuration parser separating Global, Interface, Line VTY, and ACL blocks (while ignoring multi-line banner text) to evaluate 21 remote-management, Layer 2, and traffic-filtering controls on Cisco routers and switches.
+          - Added semantic checks to catch unbound Orphaned ACLs and shadowed deny rules placed beneath broad permit ip any any statements; supports multi-device folder batch scoring, before/after configuration diffing, and ready-to-apply .ios remediation scripts.
+
+      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog)'
+        stack: Node.js, Sigma YAML, Linux Firewalls
+        repo: '[github.com/LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
+        highlights:
+          - Built a dual-stack IPv4/IPv6 parser for Nginx/Apache access logs and Linux OpenSSH auth.log (BSD syslog and Ubuntu 24.04 ISO-8601) with two-pass URL decoding to detect SQLi, LFI, XSS, command injection, Log4Shell, and automated scanners.
+          - Implemented a 60-second sliding time-window detector to separate burst brute-force and directory fuzzing from isolated user typos; supports custom YAML rules and generates iptables/ip6tables, ufw, and nginx blocklists.
+
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield)'
+        stack: Node.js, Git Hooks, SARIF 2.1.0
+        repo: '[github.com/LyVuDue/SecretShield](https://github.com/LyVuDue/SecretShield)'
+        highlights:
+          - Built a zero-dependency scanner inspecting working trees, staged Git changes, and deleted secrets in commit history (git log -p) using 15 cloud/API token patterns combined with Shannon Entropy checks (≥ 3.85).
+          - Filtered code property references from raw .env literals to prevent false positives; added one-command Git pre-commit hook installation, SHA-256 baseline suppression for legacy repos, and SARIF 2.1.0 output for GitHub Actions.
+
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
+        stack: Node.js, SHA-256, HMAC, Telegram API
+        repo: '[github.com/LyVuDue/GuardFolder](https://github.com/LyVuDue/GuardFolder)'
+        highlights:
+          - Developed a local file integrity monitor signing baseline snapshots with HMAC-SHA256 (constant-time verification) to detect unauthorized baseline edits, paired with a Canary tripwire file for early ransomware encryption alerts.
+          - Recorded scan events in a serialized SHA-256 hash-chained log to surface deleted or altered audit entries; includes .guardignore path exclusions, recursive real-time folder watching, and Telegram Bot notifications.
+
+      - name: 3-Zone Enterprise Network
+        stack: Cisco IOS, VLAN, LACP, NAT, Extended ACLs
+        repo: '*HCMUTE COM6 Lab, 2026*'
+        highlights:
+          - Configured the congty.ute topology (Inside / DMZ / Outside) across 4 VLANs with LACP EtherChannel trunking, DHCP Relay, Split-DNS, Static NAT for public DMZ Web/Mail servers, and PAT for internal LAN hosts.
+          - Enforced one-way DMZ isolation using Extended ACLs (110/120/130) to block inbound lateral movement into internal VLANs, and verified sticky Port Security and DHCP Snooping on physical Cisco rack hardware.
 
 design:
   theme: classic
   page:
     size: a4
-    top_margin: 0.95cm
-    bottom_margin: 0.95cm
-    left_margin: 1.25cm
-    right_margin: 1.25cm
+    top_margin: 1.35cm
+    bottom_margin: 1.35cm
+    left_margin: 1.45cm
+    right_margin: 1.45cm
     show_footer: false
     show_top_note: false
   colors:
-    body: rgb(20, 24, 31)
+    body: rgb(30, 41, 59)
     name: rgb(15, 23, 42)
     headline: rgb(71, 85, 105)
     connections: rgb(51, 65, 85)
     section_titles: rgb(15, 23, 42)
-    links: rgb(15, 76, 129)
+    links: rgb(23, 37, 84)
   typography:
-    line_spacing: 0.48em
+    line_spacing: 0.54em
     alignment: left
     font_family:
-      body: Source Sans 3
-      name: Source Sans 3
-      headline: Source Sans 3
-      connections: Source Sans 3
-      section_titles: Source Sans 3
+      body: Noto Sans
+      name: Noto Sans
+      headline: Noto Sans
+      connections: Noto Sans
+      section_titles: Noto Sans
     font_size:
-      body: 8.8pt
-      name: 19.5pt
-      headline: 9.4pt
-      connections: 8.5pt
-      section_titles: 1.08em
+      body: 9.2pt
+      name: 21.5pt
+      headline: 9.6pt
+      connections: 8.7pt
+      section_titles: 1.05em
+    bold:
+      name: true
+      headline: false
+      connections: false
+      section_titles: true
+  links:
+    underline: false
+    show_external_link_icon: false
   header:
-    alignment: left
-    space_below_name: 0.15cm
-    space_below_headline: 0.2cm
-    space_below_connections: 0.3cm
+    alignment: center
+    space_below_name: 0.14cm
+    space_below_headline: 0.16cm
+    space_below_connections: 0.36cm
     connections:
       phone_number_format: international
       hyperlink: true
       show_icons: false
       display_urls_instead_of_usernames: true
-      separator: '  |  '
-      space_between_connections: 0.25cm
+      separator: '  ·  '
+      space_between_connections: 0.22cm
   section_titles:
     type: with_full_line
-    line_thickness: 0.6pt
-    space_above: 0.32cm
-    space_below: 0.16cm
+    line_thickness: 0.55pt
+    space_above: 0.4cm
+    space_below: 0.2cm
   sections:
-    space_between_regular_entries: 0.45em
-    space_between_text_based_entries: 0.22em
+    space_between_regular_entries: 0.68em
+    space_between_text_based_entries: 0.32em
+    show_time_spans_in: []
   entries:
-    date_and_location_width: 4.3cm
+    short_second_row: false
+    date_and_location_width: 5.75cm
     side_space: 0cm
+    space_between_columns: 0.2cm
     highlights:
-      space_left: 0.15cm
-      space_between_items: 0.08cm
+      bullet: '•'
+      space_left: 0.08cm
+      space_above: 0.1cm
+      space_between_items: 0.12em
+      space_between_bullet_and_text: 0.45em
+  templates:
+    education_entry:
+      main_column: "**INSTITUTION**\n*DEGREE in AREA*\nHIGHLIGHTS"
+      degree_column: null
+      date_and_location_column: "LOCATION\n*DATE*"
+    normal_entry:
+      main_column: "**NAME**  |  *STACK*\nHIGHLIGHTS"
+      date_and_location_column: "REPO"
 
 locale:
   language: english

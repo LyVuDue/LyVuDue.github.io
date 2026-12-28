@@ -1,18 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Lý Vũ Duệ
-  headline: Sinh viên An toàn Thông tin — Thực tập sinh SOC / Bảo mật Mạng
-  location: TP. Hồ Chí Minh, Việt Nam
-  email: lyvudue@gmail.com
+  headline: Thực tập sinh An toàn Thông tin / SOC
+  location: TP. Hồ Chí Minh
   phone: '+84356163117'
+  email: lyvudue@gmail.com
   website: https://lyvudue.github.io
   social_networks:
     - network: GitHub
       username: LyVuDue
   sections:
-    Mục tiêu nghề nghiệp:
-      - Sinh viên Khoa Công nghệ Thông tin tại HCMUTE, định hướng An toàn Thông tin (Bảo mật Mạng, SOC/Blue Team và DevSecOps). Tìm kiếm cơ hội thực tập để áp dụng kỹ năng kiểm toán cấu hình mạng Cisco, phân tích nhật ký sự cố và tự động hóa kiểm tra bảo mật vào hệ thống thực tế.
-    Học vấn:
+    HỌC VẤN:
       - institution: Trường Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE)
         area: Công nghệ Thông tin (MSSV 24162016)
         degree: Kỹ sư
@@ -20,129 +18,146 @@ cv:
         end_date: present
         location: TP. Hồ Chí Minh
         highlights:
-          - 'Các học phần tiêu biểu: Mạng máy tính nâng cao (ADNT330580), Tấn công và phòng thủ mạng, Hệ điều hành Linux, Lập trình hệ thống.'
-    Dự án thực hành:
-      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab) — Thực nghiệm Red Team vs Blue Team (Cyber Kill Chain)'
-        date: 2026
-        location: Node.js · Defense-in-Depth
-        highlights:
-          - 'Dựng DMZ sandbox 2 chế độ (`vulnerable` vs `hardened`) mô phỏng 11 kịch bản tấn công (CEH Web/SSH, JWT `alg: none`, Cloud Metadata SSRF `169.254.169.254`) kèm HTTP Packet Inspector.'
-          - Tích hợp SentinelLog, GuardFolder FIM và xuất MITRE ATT&CK Navigator v4.5 JSON kiểm chứng chặn 11/11 kịch bản (100%).
-      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit) — Kiểm toán ngữ cảnh cấu hình bảo mật Cisco IOS'
-        date: 2026
-        location: Node.js · CIS & NIST 800-53
-        highlights:
-          - Phân tích ngữ cảnh `running-config` qua 21 tiêu chí CIS/NIST, phát hiện lỗi ACL mồ côi (chưa gắn `ip access-group`) và ACL Rule Shadowing (`permit any` che khuất `deny`).
-          - Hỗ trợ quét hàng loạt đa thiết bị (`--fleet`), so sánh Before/After và tự động sinh kịch bản hardening `.ios`.
-      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog) — Bộ phân tích nhật ký Web & SSH (Mini-SIEM)'
-        date: 2026
-        location: Node.js · Sigma · MITRE ATT&CK
-        highlights:
-          - Cài đặt bộ nạp luật YAML kiểu Sigma (Log4Shell, Cloud SSRF) và tương quan cửa sổ trượt 60 giây trên log Nginx/OpenSSH nhằm triệt tiêu báo động giả dài ngày.
-          - Xuất bản đồ MITRE ATT&CK Navigator v4.5 JSON và tự động sinh luật chặn `iptables`/`ufw`/`nginx`.
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield) — Quét rò rỉ khóa bí mật mã nguồn & Git History'
-        date: 2026
-        location: Node.js · SARIF 2.1 · DevSecOps
-        highlights:
-          - Quét thư mục, `git diff --cached` và lịch sử commit đã xóa (`git log -p`) bằng 15 luật regex + Shannon Entropy (≥ 3.85); tự động cài đặt Git `pre-commit` hook.
-          - Quản lý nợ kỹ thuật bằng SHA-256 Baseline Fingerprinting và xuất chuẩn SARIF 2.1.0 cho GitHub Code Scanning.
-      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder) — Giám sát toàn vẹn tệp tin & Nhật ký Hash-Chain (FIM)'
-        date: 2026
-        location: Node.js · HMAC · DFIR
-        highlights:
-          - Ký số bản chuẩn bằng HMAC-SHA256 (`timingSafeEqual`), đặt bẫy Canary Honeypot phát hiện Ransomware và lưu nhật ký nối chuỗi băm SHA-256 chống xóa dấu vết.
-          - Hỗ trợ `.guardignore`, theo dõi thời gian thực (`fs.watch`) và đẩy cảnh báo tức thời qua Telegram Bot API.
-      - name: Thiết kế và triển khai mạng doanh nghiệp 3 vùng (Inside / DMZ / Outside)
-        date: 2026
-        location: Cisco 2911 · 3560 · 2960
-        highlights:
-          - Triển khai kiến trúc mạng `congty.ute` gồm 4 VLAN (ADMIN, STAFF, DMZ, SERVER), LACP EtherChannel, Split-DNS, Static NAT/PAT và Extended ACL (110/120/130) cô lập vùng DMZ.
-          - Kiểm chứng trên thiết bị Cisco thật tại phòng máy COM6 cùng Port Security (sticky) và DHCP Snooping ngăn máy chủ DHCP giả mạo.
-    Kỹ năng chuyên môn:
-      - label: Bảo mật mạng
-        details: Cisco IOS/IOS-XE, VLAN/Trunk, LACP, Inter-VLAN Routing, NAT/PAT, Extended ACL, Port Security, DHCP Snooping, Wireshark.
-      - label: Phòng thủ & SOC
-        details: Phân tích log (Nginx/Apache, Linux auth.log), ánh xạ MITRE ATT&CK, CIS Hardening, File Integrity Monitoring (FIM).
+          - 'Học phần chuyên ngành: Mạng máy tính nâng cao (ADNT330580), Tấn công và phòng thủ mạng, Quản trị hệ điều hành Linux, Lập trình hệ thống.'
+
+    KỸ NĂNG KỸ THUẬT:
+      - label: Hạ tầng & Bảo mật mạng
+        details: Cisco IOS/IOS-XE, VLAN/802.1Q, LACP EtherChannel, định tuyến Inter-VLAN, Static NAT/PAT, Extended ACL, Port Security, DHCP Snooping, phân tích gói tin với Wireshark.
+      - label: Giám sát & Phòng thủ (SOC)
+        details: Phân tích nhật ký Nginx/Apache và Linux OpenSSH (auth.log), viết luật phát hiện dạng Sigma YAML, ánh xạ khung MITRE ATT&CK, kiểm tra cấu hình theo CIS Benchmark / NIST 800-53, giám sát toàn vẹn tệp (FIM).
       - label: Lập trình & DevSecOps
-        details: JavaScript (Node.js), Python, Git/GitHub, GitHub Actions CI/CD, PowerShell, Bash, Unit Testing (`node:test`).
+        details: JavaScript (Node.js), Python, Bash, PowerShell, Git, GitHub Actions CI/CD, chuẩn báo cáo SARIF 2.1.0, viết Unit Test tự động.
       - label: Hệ thống & Lab
-        details: Linux (Ubuntu, Kali), Windows PowerShell, VMware Workstation, PNETLab, Cisco Packet Tracer.
+        details: Linux (Ubuntu Server, Kali), Windows, VMware Workstation, PNETLab, Cisco Packet Tracer.
+
+    DỰ ÁN KỸ THUẬT:
+      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
+        stack: Node.js, HTTP Security, MITRE ATT&CK
+        repo: '[github.com/LyVuDue/RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
+        highlights:
+          - 'Xây dựng môi trường mô phỏng vùng DMZ gồm 2 chế độ (chưa gia cố và đã gia cố) chạy cục bộ trên loopback để kiểm thử tự động 11 kịch bản tấn công: lộ tệp .env, SQLi, Path Traversal, XSS, OS Command Injection, Brute-Force, giả mạo JWT alg:none, tải lên Webshell và Cloud Metadata SSRF (169.254.169.254).'
+          - Cài đặt các chốt chặn ở tầng ứng dụng (xác thực chữ ký JWT HS256 hằng thời gian, chặn SSRF qua IP thập phân 32-bit và IPv6 nội bộ, CSP, giới hạn tần suất đăng nhập), đối chiếu gói tin HTTP trước/sau và xuất lớp bản đồ MITRE ATT&CK Navigator v4.5.
+
+      - name: '[NetAudit](https://github.com/LyVuDue/NetAudit)'
+        stack: Node.js, Cisco IOS/IOS-XE, CIS & NIST 800-53
+        repo: '[github.com/LyVuDue/NetAudit](https://github.com/LyVuDue/NetAudit)'
+        highlights:
+          - Viết bộ phân tích cấu hình theo từng khối ngữ cảnh (Global, Interface, Line VTY, ACL, bỏ qua nội dung banner đa dòng) để đánh giá 21 tiêu chí bảo mật quản trị từ xa, Layer 2 và kiểm soát truy cập trên Router/Switch Cisco.
+          - Phát hiện lỗi logic ACL mồ côi (khai báo nhưng quên gắn lên cổng/VTY) và lỗi thứ tự luật permit ip any any che khuất các dòng deny bên dưới; hỗ trợ chấm điểm hàng loạt thư mục đa thiết bị, so sánh cấu hình trước/sau và sinh script khắc phục .ios.
+
+      - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog)'
+        stack: Node.js, Sigma YAML, Linux Firewall
+        repo: '[github.com/LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
+        highlights:
+          - Phân tích nhật ký truy cập Nginx/Apache và OpenSSH (hỗ trợ cả IPv4/IPv6, syslog BSD và chuẩn ISO-8601 trên Ubuntu 24.04), giải mã URL hai lớp để bắt các mẫu SQLi, LFI, XSS, RCE, Log4Shell và dò quét công cụ tự động.
+          - Dùng thuật toán cửa sổ trượt 60 giây để phát hiện đợt tấn công Brute-Force hoặc Fuzzing dồn dập mà không báo giả trên các lần gõ sai rải rác; cho phép nạp thêm luật YAML kiểu Sigma và sinh sẵn lệnh chặn iptables/ip6tables, ufw, nginx.
+
+      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield)'
+        stack: Node.js, Git Hooks, SARIF 2.1.0
+        repo: '[github.com/LyVuDue/SecretShield](https://github.com/LyVuDue/SecretShield)'
+        highlights:
+          - Quét thư mục mã nguồn, thay đổi chuẩn bị commit (staged changes) và các khóa từng lộ trong lịch sử commit cũ (git log -p) bằng 15 mẫu nhận diện khóa Cloud/API kết hợp đo độ ngẫu nhiên Shannon Entropy (≥ 3.85).
+          - Tách biệt tham chiếu biến trong mã nguồn với giá trị cấu hình thật trong tệp .env để giảm báo giả; hỗ trợ tự động cài Git pre-commit hook, lưu baseline SHA-256 cho dự án cũ và xuất báo cáo chuẩn SARIF 2.1.0 tích hợp GitHub Actions.
+
+      - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
+        stack: Node.js, SHA-256, HMAC, Telegram API
+        repo: '[github.com/LyVuDue/GuardFolder](https://github.com/LyVuDue/GuardFolder)'
+        highlights:
+          - Theo dõi thay đổi thêm/sửa/xóa tệp bằng mã băm SHA-256 kết hợp chữ ký HMAC-SHA256 chống chỉnh sửa trái phép tệp bản chuẩn và tệp mồi Canary đặt đầu thư mục nhằm phát hiện sớm hành vi mã hóa dữ liệu của Ransomware.
+          - Lưu lịch sử sự kiện theo cấu trúc nối chuỗi băm SHA-256 tuần tự để phát hiện khi nhật ký bị xóa dòng; hỗ trợ quy tắc loại trừ .guardignore, theo dõi thời gian thực và gửi cảnh báo qua Telegram Bot.
+
+      - name: Mạng doanh nghiệp 3 vùng
+        stack: Cisco IOS, VLAN, LACP, NAT, Extended ACL
+        repo: '*Phòng lab COM6 HCMUTE, 2026*'
+        highlights:
+          - Thiết kế và cấu hình hệ thống mạng congty.ute (Inside / DMZ / Outside) gồm 4 VLAN, gộp kênh LACP EtherChannel, chuyển tiếp DHCP Relay, Split-DNS, Static NAT công bố dịch vụ Web/Mail vùng DMZ và PAT cho mạng nội bộ.
+          - Thiết lập bộ Extended ACL 110/120/130 cô lập vùng DMZ không cho khởi tạo kết nối ngược vào mạng LAN; đấu nối kiểm thử thực tế trên tủ thiết bị Cisco tại phòng máy cùng Port Security (sticky MAC) và DHCP Snooping chặn máy chủ DHCP giả mạo.
 
 design:
   theme: classic
   page:
     size: a4
-    top_margin: 0.95cm
-    bottom_margin: 0.95cm
-    left_margin: 1.25cm
-    right_margin: 1.25cm
+    top_margin: 1.35cm
+    bottom_margin: 1.35cm
+    left_margin: 1.45cm
+    right_margin: 1.45cm
     show_footer: false
     show_top_note: false
   colors:
-    body: rgb(20, 24, 31)
+    body: rgb(30, 41, 59)
     name: rgb(15, 23, 42)
     headline: rgb(71, 85, 105)
     connections: rgb(51, 65, 85)
     section_titles: rgb(15, 23, 42)
-    links: rgb(15, 76, 129)
+    links: rgb(23, 37, 84)
   typography:
-    line_spacing: 0.48em
+    line_spacing: 0.54em
     alignment: left
     font_family:
-      body: Source Sans 3
-      name: Source Sans 3
-      headline: Source Sans 3
-      connections: Source Sans 3
-      section_titles: Source Sans 3
+      body: Noto Sans
+      name: Noto Sans
+      headline: Noto Sans
+      connections: Noto Sans
+      section_titles: Noto Sans
     font_size:
-      body: 8.8pt
-      name: 19.5pt
-      headline: 9.4pt
-      connections: 8.5pt
-      section_titles: 1.08em
+      body: 9.2pt
+      name: 21.5pt
+      headline: 9.6pt
+      connections: 8.7pt
+      section_titles: 1.05em
+    bold:
+      name: true
+      headline: false
+      connections: false
+      section_titles: true
+  links:
+    underline: false
+    show_external_link_icon: false
   header:
-    alignment: left
-    space_below_name: 0.15cm
-    space_below_headline: 0.2cm
-    space_below_connections: 0.3cm
+    alignment: center
+    space_below_name: 0.14cm
+    space_below_headline: 0.16cm
+    space_below_connections: 0.36cm
     connections:
       phone_number_format: national
       hyperlink: true
       show_icons: false
       display_urls_instead_of_usernames: true
-      separator: '  |  '
-      space_between_connections: 0.25cm
+      separator: '  ·  '
+      space_between_connections: 0.22cm
   section_titles:
     type: with_full_line
-    line_thickness: 0.6pt
-    space_above: 0.32cm
-    space_below: 0.16cm
+    line_thickness: 0.55pt
+    space_above: 0.4cm
+    space_below: 0.2cm
   sections:
-    space_between_regular_entries: 0.45em
-    space_between_text_based_entries: 0.22em
+    space_between_regular_entries: 0.68em
+    space_between_text_based_entries: 0.32em
+    show_time_spans_in: []
   entries:
-    date_and_location_width: 4.3cm
+    short_second_row: false
+    date_and_location_width: 5.75cm
     side_space: 0cm
+    space_between_columns: 0.2cm
     highlights:
-      space_left: 0.15cm
-      space_between_items: 0.08cm
+      bullet: '•'
+      space_left: 0.08cm
+      space_above: 0.1cm
+      space_between_items: 0.12em
+      space_between_bullet_and_text: 0.45em
+  templates:
+    single_date: MONTH_IN_TWO_DIGITS/YEAR
+    education_entry:
+      main_column: "**INSTITUTION**\n*DEGREE ngành AREA*\nHIGHLIGHTS"
+      degree_column: null
+      date_and_location_column: "LOCATION\n*DATE*"
+    normal_entry:
+      main_column: "**NAME**  |  *STACK*\nHIGHLIGHTS"
+      date_and_location_column: "REPO"
 
 locale:
   language: english
   present: Hiện tại
-  month_abbreviations:
-    - Th1
-    - Th2
-    - Th3
-    - Th4
-    - Th5
-    - Th6
-    - Th7
-    - Th8
-    - Th9
-    - Th10
-    - Th11
-    - Th12
 
 settings:
   render_command:
