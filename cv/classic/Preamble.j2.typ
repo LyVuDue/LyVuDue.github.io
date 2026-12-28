@@ -1,132 +1,140 @@
 #set document(author: "{{ cv._plain_name }}", title: "{{ settings.pdf_title }}")
 #set page(
   paper: "a4",
-  margin: (top: 1.45cm, bottom: 1.35cm, left: 1.5cm, right: 1.5cm),
+  margin: (top: 1.3cm, bottom: 1.25cm, left: 1.45cm, right: 1.45cm),
 )
 #set text(
   font: "Be Vietnam Pro",
-  size: 8.75pt,
+  size: 8.7pt,
   weight: 400,
-  tracking: 0.15pt,
+  tracking: 0pt,
   fill: rgb("#27272a"),
   lang: "{{ locale.language_iso_639_1 }}",
   hyphenate: false,
   ligatures: true,
 )
-#set par(leading: 0.78em, spacing: 0.78em, justify: false)
+#set par(leading: 0.78em, spacing: 0.55em, justify: false)
 
 #let std-link = link
 #let link(dest, body, icon: false, if-underline: false, if-color: false) = std-link(dest, body)
 
-#let rail-width = 4.35cm
-#let rail-gutter = 16pt
+#let swiss-header(name, role, conns) = {
+  let sep = [ #h(5.5pt) #text(fill: rgb("#d4d4d8"), weight: 400)[|] #h(5.5pt) ]
+  let line1 = if conns.len() >= 3 {
+    conns.slice(0, 3).join(sep)
+  } else {
+    conns.join(sep)
+  }
+  let line2 = if conns.len() > 3 {
+    conns.slice(3).join(sep)
+  } else {
+    none
+  }
 
-#let editorial-header(name, role, location, email, phone, web, github) = {
   block(width: 100%, breakable: false)[
     #grid(
       columns: (1fr, auto),
-      column-gutter: 20pt,
-      align: (left + top, right + top),
+      column-gutter: 16pt,
+      align: (left + bottom, right + bottom),
       [
         #block(spacing: 0pt)[
-          #text(size: 20.5pt, weight: 700, tracking: 0.15pt, fill: rgb("#111827"))[#name]
+          #text(size: 20pt, weight: 700, tracking: -0.25pt, fill: rgb("#111827"))[#name]
         ]
-        #v(11.5pt)
+        #v(10.5pt)
         #block(spacing: 0pt)[
-          #text(size: 9.35pt, weight: 400, tracking: 0.18pt, fill: rgb("#52525b"))[#role]
+          #text(size: 9.4pt, weight: 500, fill: rgb("#52525b"))[#role]
         ]
       ],
       [
-        #set text(size: 8.3pt, tracking: 0.14pt, fill: rgb("#3f3f46"))
-        #grid(
-          columns: (auto, auto),
-          column-gutter: 18pt,
-          row-gutter: 7pt,
-          align: (right, right),
-          [#location], [#phone],
-          [#email], [#text(weight: 500, fill: rgb("#111827"))[#web]],
-          [], [#text(weight: 500, fill: rgb("#111827"))[#github]],
-        )
+        #set par(leading: 0.65em, spacing: 0.65em)
+        #set text(size: 8.3pt, weight: 400, fill: rgb("#52525b"))
+        #block(spacing: 0pt)[#line1]
+        #if line2 != none [
+          #v(6pt)
+          #block(spacing: 0pt)[#text(weight: 500, fill: rgb("#18181b"))[#line2]]
+        ]
       ],
     )
-    #v(12pt)
-    #line(length: 100%, stroke: 0.8pt + rgb("#18181b"))
+    #v(9.5pt)
+    #line(length: 100%, stroke: 0.9pt + rgb("#18181b"))
+    #v(2pt)
   ]
 }
 
-#let editorial-section(title) = {
-  v(14pt)
-  block(width: 100%, sticky: true, above: 0pt, below: 9.5pt)[
+#let swiss-section(title) = {
+  v(11pt)
+  block(width: 100%, sticky: true, above: 0pt, below: 7pt)[
     #grid(
-      columns: (rail-width, 1fr),
-      column-gutter: rail-gutter,
+      columns: (auto, 1fr),
+      column-gutter: 9pt,
       align: horizon,
-      text(size: 7.9pt, weight: 700, tracking: 1.25pt, fill: rgb("#111827"))[#upper(title)],
-      line(length: 100%, stroke: 0.5pt + rgb("#e4e4e7")),
+      text(size: 8.1pt, weight: 700, tracking: 0.85pt, fill: rgb("#111827"))[#upper(title)],
+      line(length: 100%, stroke: 0.55pt + rgb("#d4d4d8")),
     )
   ]
 }
 
-#let editorial-edu(institution, degree-text, location, date-str, coursework) = {
-  block(width: 100%, breakable: false, above: 0pt, below: 4pt)[
+#let swiss-edu(institution, degree-text, location, date-str) = {
+  block(width: 100%, breakable: false, above: 0pt, below: 3pt)[
     #grid(
-      columns: (rail-width, 1fr),
-      column-gutter: rail-gutter,
-      align: (left + top, left + top),
-      [
-        #block(spacing: 0pt)[#text(size: 8.35pt, weight: 500, fill: rgb("#3f3f46"))[#date-str]]
-        #v(5.5pt)
-        #block(spacing: 0pt)[#text(size: 8.15pt, fill: rgb("#71717a"))[#location]]
-      ],
-      [
-        #block(spacing: 0pt)[#text(size: 9.35pt, weight: 700, fill: rgb("#111827"))[#institution]]
-        #v(6pt)
-        #block(spacing: 0pt)[#text(size: 8.65pt, weight: 400, fill: rgb("#3f3f46"))[#degree-text]]
-      ],
+      columns: (1fr, auto),
+      column-gutter: 12pt,
+      align: (left + horizon, right + horizon),
+      text(size: 9.35pt, weight: 700, fill: rgb("#111827"))[#institution],
+      text(size: 8.3pt, weight: 500, fill: rgb("#52525b"))[#date-str],
+    )
+    #v(4pt)
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 12pt,
+      align: (left + horizon, right + horizon),
+      text(size: 8.65pt, weight: 500, fill: rgb("#3f3f46"))[#degree-text],
+      text(size: 8.2pt, weight: 400, fill: rgb("#71717a"))[#location],
     )
   ]
 }
 
-#let editorial-skill(label, details) = {
-  block(width: 100%, breakable: false, above: 0pt, below: 7pt)[
+#let swiss-skill(label, details) = {
+  block(width: 100%, breakable: false, above: 0pt, below: 6pt)[
+    #set par(leading: 0.85em)
     #grid(
-      columns: (rail-width, 1fr),
-      column-gutter: rail-gutter,
+      columns: (4.25cm, 1fr),
+      column-gutter: 10pt,
       align: (left + top, left + top),
-      text(size: 8.55pt, weight: 600, fill: rgb("#18181b"))[#label],
+      text(size: 8.6pt, weight: 600, fill: rgb("#111827"))[#label],
       text(size: 8.6pt, weight: 400, fill: rgb("#3f3f46"))[#details],
     )
   ]
 }
 
-#let editorial-project(name, stack, repo, paragraphs) = {
-  block(width: 100%, breakable: false, above: 0pt, below: 11.5pt)[
+#let swiss-project(name, stack, repo, paragraphs) = {
+  block(width: 100%, breakable: false, above: 0pt, below: 10pt)[
     #grid(
-      columns: (rail-width, 1fr),
-      column-gutter: rail-gutter,
-      align: (left + top, left + top),
+      columns: (1fr, auto),
+      column-gutter: 10pt,
+      align: (left + horizon, right + horizon),
       [
-        #block(spacing: 0pt)[
-          #text(size: 9.15pt, weight: 700, fill: rgb("#111827"))[#name]
-        ]
-        #v(5.5pt)
-        #block(spacing: 0pt)[
-          #show std-link: set text(fill: rgb("#71717a"))
-          #text(size: 8.0pt, weight: 400, fill: rgb("#71717a"))[#repo]
+        #text(size: 9.35pt, weight: 700, fill: rgb("#111827"))[#name]
+        #if stack != none [
+          #h(4pt)
+          #text(fill: rgb("#d4d4d8"), weight: 400)[/]
+          #h(4pt)
+          #text(size: 8.25pt, weight: 400, fill: rgb("#52525b"))[#stack]
         ]
       ],
       [
-        #if stack != none [
-          #block(spacing: 0pt)[
-            #text(size: 8.2pt, weight: 600, fill: rgb("#3f3f46"))[#stack]
-          ]
-          #v(5pt)
-        ]
-        #set par(leading: 0.78em, spacing: 0.65em)
-        #for p in paragraphs [
-          #block(above: 0pt, below: 0pt)[#p]
+        #if repo != none [
+          #show std-link: set text(fill: rgb("#3f3f46"))
+          #text(size: 8.15pt, weight: 400, fill: rgb("#71717a"))[#repo]
         ]
       ],
     )
+    #if paragraphs.len() > 0 [
+      #v(5.5pt)
+      #set par(leading: 0.92em, spacing: 0.7em)
+      #for p in paragraphs [
+        #p
+      ]
+    ]
   ]
 }

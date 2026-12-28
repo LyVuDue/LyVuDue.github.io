@@ -1,1 +1,1 @@
-#editorial-section([{{ section_title }}])
+#swiss-section([{{ section_title }}])

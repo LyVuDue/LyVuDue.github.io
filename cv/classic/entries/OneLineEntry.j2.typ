@@ -1,1 +1,1 @@
-#editorial-skill([{{ entry.label }}], [{{ entry.details }}])
+#swiss-skill([{{ entry.label }}], [{{ entry.details }}])
