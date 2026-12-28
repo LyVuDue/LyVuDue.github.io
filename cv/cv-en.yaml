@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Ly Vu Due
-  headline: Cybersecurity & Network Security Intern
+  headline: Cybersecurity & SOC Intern
   location: Ho Chi Minh City, Vietnam
   phone: '+84356163117'
   email: lyvudue@gmail.com
@@ -19,50 +19,38 @@ cv:
         location: Ho Chi Minh City
 
     SKILLS:
-      - label: Networking & Security
-        details: Cisco IOS/IOS-XE, VLAN & 802.1Q Trunking, LACP EtherChannel, Inter-VLAN Routing, Static NAT/PAT, Extended ACLs, Port Security, DHCP Snooping, Wireshark packet analysis
+      - label: Network Security
+        details: Cisco IOS, VLAN & 802.1Q Trunking, LACP EtherChannel, Inter-VLAN Routing, Static NAT/PAT, Extended ACLs, Port Security, DHCP Snooping, Wireshark packet analysis
       - label: SOC & Blue Team
-        details: Nginx/Apache access log and Linux auth.log (OpenSSH) analysis, Sigma-style YAML rules, MITRE ATT&CK mapping, CIS Benchmark checks, File Integrity Monitoring (FIM)
-      - label: Programming & CI
-        details: JavaScript (Node.js stdlib), Python, Bash, PowerShell, Git, GitHub Actions, unit testing with node:test
+        details: Nginx/Apache access log and Linux auth.log (OpenSSH) analysis, basic Web attack detection (SQLi, LFI, XSS), CIS Benchmark & MITRE ATT&CK basics, SHA-256 file integrity checking
+      - label: Code & Tooling
+        details: JavaScript (Node.js), Python (basic scripting), Bash, PowerShell, Git, GitHub Actions, automated unit testing
       - label: Lab Environment
-        details: Ubuntu Server, Kali Linux, Windows, VMware Workstation, PNETLab, Cisco Packet Tracer
+        details: Linux (Ubuntu, Kali), Windows, VMware Workstation, Packet Tracer, PNETLab
 
-    PROJECTS:
+    SELECTED PROJECTS:
       - name: Three-Zone Enterprise Network Architecture
         stack: Cisco IOS, VLAN, LACP, Static NAT/PAT, Extended ACLs
         highlights:
-          - Deployed a segmented 3-zone enterprise topology (Inside, DMZ, Outside) across 4 VLANs for management, staff, public services, and internal servers with LACP EtherChannel trunks, DHCP Relay, Split-DNS, Static NAT for DMZ Web/Mail hosts, and outbound PAT. Enforced Extended ACLs blocking inbound lateral connections from the DMZ to internal LAN subnets, and configured sticky Port Security and DHCP Snooping on physical Cisco routers and switches to prevent unauthorized devices and rogue DHCP servers.
+          - Designed and deployed a segmented 3-zone network (Inside, DMZ, Outside) across 4 VLANs for management, staff, public services, and internal servers with LACP EtherChannel trunks, DHCP Relay, Split-DNS, Static NAT for DMZ Web/Mail hosts, and outbound PAT. Enforced Extended ACLs to block inbound lateral connections from the DMZ to internal LAN subnets, and tested sticky Port Security and DHCP Snooping on physical Cisco routers and switches against unauthorized devices and rogue DHCP servers.
 
       - name: '[NetAudit](https://github.com/LyVuDue/NetAudit)'
         stack: Node.js, Cisco IOS Config, CIS Benchmark
         repo: '[LyVuDue/NetAudit](https://github.com/LyVuDue/NetAudit)'
         highlights:
-          - Parses Cisco show running-config files by block (Global, Interface, Line VTY, ACL) to check 21 hardening issues across routers and switches, catching unbound Orphaned ACLs and shadowed deny rules placed beneath broad permit ip any any statements. Supports batch scoring across multi-device config folders, before/after score diffs, and ready-to-paste .ios fix scripts.
-
-      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
-        stack: Node.js, Web/Cloud Security, MITRE ATT&CK
-        repo: '[LyVuDue/RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
-        highlights:
-          - Built a local loopback target server (127.0.0.1) with vulnerable and patched modes to run 11 automated attacks including .env exposure, SQLi, command injection, JWT alg:none privilege escalation, webshell upload, and Cloud Metadata SSRF (169.254.169.254). Hardened SSRF checks against 32-bit decimal IPs and IPv6 loopback bypasses, pinned HS256 JWT verification with timingSafeEqual, and added an HTTP request/response diff viewer.
+          - Built a local CLI and web tool to automate Cisco show running-config reviews instead of checking lines manually. Parses Global, Interface, Line VTY, and ACL blocks to flag 21 common hardening issues including exposed Telnet, missing SSHv2, default SNMP strings, unbound ACLs, and broad permit ip any any lines shadowing deny rules. Benchmarked at under 0.1 seconds for 100 configs, supporting folder batch scoring, before/after score diffs (0/100 to 100/100), .ios fix scripts, and 8 automated unit tests.
 
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog)'
-        stack: Node.js, Log Analysis, Sigma YAML
+        stack: Node.js, Nginx & OpenSSH Log Analysis
         repo: '[LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
         highlights:
-          - Parses IPv4 and IPv6 Nginx/Apache access logs and Linux OpenSSH auth.log (BSD syslog and Ubuntu 24.04 ISO-8601), using two-pass URL decoding to catch SQLi, LFI, XSS, and Log4Shell payloads. Uses a 60-second sliding window to catch burst SSH brute-force and directory fuzzing without alerting on isolated typos over days, and generates ready-to-run iptables/ip6tables, ufw, and nginx block rules.
-
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield)'
-        stack: Node.js, Git Hooks, SARIF 2.1.0
-        repo: '[LyVuDue/SecretShield](https://github.com/LyVuDue/SecretShield)'
-        highlights:
-          - Scans source trees, staged Git diffs, and deleted commits in git log -p for leaked API keys, tokens, and DB URIs using 15 regex patterns paired with Shannon Entropy scoring (≥ 3.85). Skips variable references in code (such as req.body.password) while catching unquoted .env secrets, with built-in Git pre-commit hook setup and SARIF 2.1.0 export for GitHub Actions.
+          - Created a log analyzer to practice SOC triage across Nginx/Apache access logs and Linux OpenSSH auth.log (IPv4/IPv6 and Ubuntu 24.04 ISO-8601 timestamps). Combines regex signatures with two-pass URL decoding to catch SQLi, LFI, XSS, and Log4Shell attempts, plus a 60-second sliding window to separate burst SSH brute-force from isolated user typos. Measured at 50,000 mixed log lines in ~0.25 seconds (15,000+ lines/sec under heavy attack traffic) with generated iptables, ufw, and nginx block commands.
 
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
-        stack: Node.js, SHA-256, HMAC, Telegram Bot
+        stack: Node.js, SHA-256 Stream, HMAC, Telegram Bot
         repo: '[LyVuDue/GuardFolder](https://github.com/LyVuDue/GuardFolder)'
         highlights:
-          - Tracks added, modified, and deleted files via SHA-256 and signs baseline snapshots with HMAC-SHA256 so unauthorized edits to the baseline file itself are caught immediately. Deploys a Canary tripwire file for early ransomware alerts, writes events to a SHA-256 hash-chained log to detect deleted lines, and pushes alerts via Telegram.
+          - Built a local file integrity monitor (FIM) for webroots and project folders to detect added, modified, or deleted files. Streams files in chunks via fs.createReadStream to compute SHA-256 hashes at ~110 MB/sec without loading large files into memory. Signs baseline files with HMAC-SHA256 to catch unauthorized edits to the baseline itself, supports .guardignore exclusions, real-time folder watching, and Telegram Bot alerts, backed by 8 unit tests.
 
 design:
   theme: classic

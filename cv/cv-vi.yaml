@@ -19,50 +19,38 @@ cv:
         location: TP. Hồ Chí Minh
 
     KỸ NĂNG:
-      - label: Mạng & Hạ tầng
-        details: Cisco IOS/IOS-XE, chia VLAN, Trunk 802.1Q, LACP EtherChannel, định tuyến Inter-VLAN, Static NAT/PAT, Extended ACL, Port Security, DHCP Snooping, bắt gói tin Wireshark
-      - label: SOC & Blue Team
-        details: Đọc và phân tích access log Nginx/Apache, Linux auth.log (OpenSSH), viết rule phát hiện dạng Sigma YAML, đối chiếu MITRE ATT&CK và CIS Benchmark, giám sát toàn vẹn file (FIM)
-      - label: Code & Tự động hóa
-        details: JavaScript (Node.js thuần), Python, Bash, PowerShell, Git, GitHub Actions CI, viết unit test với node:test
-      - label: Môi trường Lab
-        details: Ubuntu Server, Kali Linux, Windows, VMware Workstation, PNETLab, Cisco Packet Tracer
+      - label: Mạng & Bảo mật mạng
+        details: Cisco IOS, chia VLAN, Trunk 802.1Q, LACP EtherChannel, định tuyến Inter-VLAN, Static NAT/PAT, Extended ACL, Port Security, DHCP Snooping, phân tích gói tin Wireshark
+      - label: Log & Phòng thủ (SOC)
+        details: Đọc và lọc access log Nginx/Apache, Linux auth.log (OpenSSH), nhận diện tấn công Web cơ bản (SQLi, LFI, XSS), đối chiếu chuẩn CIS Benchmark và MITRE ATT&CK, kiểm tra toàn vẹn file bằng SHA-256
+      - label: Lập trình & Công cụ
+        details: JavaScript (Node.js), Python (viết script cơ bản), Bash, PowerShell, Git, GitHub Actions, viết unit test tự động
+      - label: Môi trường thực hành
+        details: Linux (Ubuntu, Kali), Windows, VMware Workstation, Packet Tracer, PNETLab
 
-    ĐỒ ÁN & CÔNG CỤ TỰ VIẾT:
+    DỰ ÁN TIÊU BIỂU:
       - name: Thiết kế & bảo mật mạng doanh nghiệp 3 vùng
         stack: Cisco IOS, VLAN, LACP, Static NAT/PAT, Extended ACL
         highlights:
-          - Triển khai kiến trúc mạng phân tách 3 vùng (Inside, DMZ, Outside) gồm 4 VLAN cho quản trị, nhân viên, dịch vụ công khai và máy chủ nội bộ, gộp băng thông đường trục bằng LACP EtherChannel, cấu hình DHCP Relay, Split-DNS, Static NAT cho Web/Mail server vùng DMZ và PAT ra Internet. Thiết lập bộ Extended ACL khóa chiều từ DMZ khởi tạo kết nối ngược vào mạng LAN nội bộ, kết hợp cấu hình Port Security (sticky MAC) và DHCP Snooping trên Router/Switch Cisco thật để ngăn cắm thiết bị lạ và chặn máy chủ DHCP giả mạo.
+          - Tự thiết kế và cấu hình hệ thống mạng phân tách 3 vùng (Inside, DMZ, Outside) gồm 4 VLAN (quản trị, nhân viên, dịch vụ DMZ, máy chủ nội bộ), gộp đường trục bằng LACP EtherChannel, chuyển tiếp DHCP Relay, Split-DNS, mở Static NAT cho Web/Mail server và PAT cho mạng LAN ra Internet. Viết bộ Extended ACL khóa chiều từ vùng DMZ không cho kết nối ngược vào mạng nội bộ, đồng thời cấu hình kiểm thử thực tế Port Security (sticky MAC) và DHCP Snooping trên Router và Switch Cisco thật để chặn cắm thiết bị lạ và máy chủ DHCP giả mạo.
 
       - name: '[NetAudit](https://github.com/LyVuDue/NetAudit)'
         stack: Node.js, Cisco IOS Config, CIS Benchmark
         repo: '[LyVuDue/NetAudit](https://github.com/LyVuDue/NetAudit)'
         highlights:
-          - Công cụ đọc file show running-config theo từng block (Global, Interface, Line VTY, ACL) để kiểm tra 21 lỗi cấu hình bảo mật trên Router/Switch Cisco, tự phát hiện ACL viết xong nhưng quên gắn vào cổng (Orphaned ACL) và lỗi đặt permit ip any any nằm đè lên trên dòng deny (ACL Shadowing). Hỗ trợ quét một lúc cả thư mục nhiều thiết bị, so sánh điểm trước/sau khi sửa và xuất sẵn file lệnh .ios để dán vào CLI.
-
-      - name: '[RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
-        stack: Node.js, Web/Cloud Security, MITRE ATT&CK
-        repo: '[LyVuDue/RedBlue-Lab](https://github.com/LyVuDue/RedBlue-Lab)'
-        highlights:
-          - Tự dựng web server mục tiêu chạy local (127.0.0.1) gồm 2 chế độ lỗi và đã vá để chạy thử 11 kịch bản tấn công như lộ file .env, SQLi, Command Injection, leo thang quyền qua JWT alg:none, upload webshell và SSRF đọc khóa Cloud Metadata (169.254.169.254). Viết bộ lọc chặn bypass SSRF qua IP dạng số thập phân 32-bit hoặc IPv6 loopback, khóa cứng chữ ký JWT HS256 (timingSafeEqual) và làm giao diện soi trực tiếp gói HTTP request/response trước và sau khi vá.
+          - Viết công cụ CLI và giao diện web local để tự động rà soát file show running-config thay vì dò tay từng dòng khi học cấu hình Cisco. Chương trình tách riêng từng block (Global, Interface, Line VTY, ACL) để kiểm tra 21 lỗi phổ biến như còn mở Telnet, thiếu SSHv2, SNMP mặc định, quên gắn ACL lên cổng hoặc đặt permit ip any any nằm đè lên dòng deny bên dưới. Chạy đo thực tế xử lý 100 file cấu hình dưới 0.1 giây, hỗ trợ chấm điểm cả thư mục, so sánh điểm trước/sau khi sửa (0/100 lên 100/100) và xuất file lệnh .ios kèm 8 unit test tự động.
 
       - name: '[SentinelLog](https://github.com/LyVuDue/SentinelLog)'
-        stack: Node.js, Log Parsing, Sigma YAML
+        stack: Node.js, Nginx & OpenSSH Log Analysis
         repo: '[LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
         highlights:
-          - Đọc log Nginx/Apache và OpenSSH (hỗ trợ cả IPv4/IPv6, log BSD cũ và chuẩn ISO-8601 trên Ubuntu 24.04), giải mã payload URL 2 lớp để bắt SQLi, LFI, XSS, Log4Shell. Dùng cửa sổ trượt 60 giây để bắt đúng các đợt brute-force SSH hoặc dò thư mục dồn dập mà không báo nhầm khi người dùng gõ sai rải rác, đồng thời sinh sẵn lệnh chặn cho iptables/ip6tables, ufw và nginx.
-
-      - name: '[SecretShield](https://github.com/LyVuDue/SecretShield)'
-        stack: Node.js, Git Hooks, SARIF 2.1.0
-        repo: '[LyVuDue/SecretShield](https://github.com/LyVuDue/SecretShield)'
-        highlights:
-          - Quét API key, token, chuỗi kết nối DB bị lộ trong thư mục code, git staged diff và cả các commit cũ đã xóa trong git log -p bằng 15 mẫu regex kết hợp tính Shannon Entropy (≥ 3.85). Lọc bỏ các dòng gán biến thông thường trong code (như req.body.password) khi quét chung với file .env, kèm lệnh cài nhanh Git pre-commit hook và xuất file SARIF cho GitHub Actions.
+          - Xây dựng công cụ phân tích log phục vụ tự học trực SOC trên access log của Nginx/Apache và auth.log của OpenSSH (hỗ trợ cả IPv4/IPv6 và định dạng thời gian trên Ubuntu 24.04). Dùng bộ quy tắc regex kết hợp giải mã URL 2 lớp để bắt các mẫu tấn công SQLi, LFI, XSS, Log4Shell và áp dụng cửa sổ trượt 60 giây để phát hiện brute-force SSH dồn dập mà không báo nhầm các lần gõ sai rải rác. Đo thực tế xử lý 50.000 dòng log hỗn hợp trong khoảng 0.25 giây (15.000+ dòng/giây ở tải tấn công nặng) và xuất sẵn lệnh chặn cho iptables, ufw và nginx.
 
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
-        stack: Node.js, SHA-256, HMAC, Telegram Bot
+        stack: Node.js, SHA-256 Stream, HMAC, Telegram Bot
         repo: '[LyVuDue/GuardFolder](https://github.com/LyVuDue/GuardFolder)'
         highlights:
-          - Theo dõi file bị thêm, sửa, xóa bằng SHA-256 và ký khóa file baseline bằng HMAC-SHA256 để phát hiện ngay nếu kẻ xâm nhập sửa trộm chính file baseline. Tạo file bẫy Canary cảnh báo sớm khi bị mã hóa hàng loạt, ghi log nối chuỗi băm SHA-256 chống xóa dòng nhật ký và bắn thông báo qua Telegram.
+          - Phát triển ứng dụng cục bộ kiểm tra tính toàn vẹn file (FIM) cho thư mục web hoặc dự án, giúp phát hiện file bị thêm, sửa hoặc xóa bất thường. Sử dụng đọc luồng (fs.createReadStream) để băm SHA-256 đạt khoảng 110 MB/giây trên ổ cứng mà không nạp toàn bộ file lớn vào RAM. Bổ sung chữ ký HMAC-SHA256 nhằm kiểm tra xem chính file baseline có bị chỉnh sửa trái phép không, hỗ trợ loại trừ file tạm qua .guardignore, theo dõi thay đổi thời gian thực và gửi thông báo qua Telegram Bot (8/8 unit test).
 
 design:
   theme: classic
