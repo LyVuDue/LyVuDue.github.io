@@ -44,7 +44,7 @@ cv:
         stack: Node.js, Nginx & OpenSSH Log Analysis
         repo: '[LyVuDue/SentinelLog](https://github.com/LyVuDue/SentinelLog)'
         highlights:
-          - Xây dựng công cụ phân tích log phục vụ tự học trực SOC trên access log của Nginx/Apache và auth.log của OpenSSH (hỗ trợ cả IPv4/IPv6 và định dạng thời gian trên Ubuntu 24.04). Dùng bộ quy tắc regex kết hợp giải mã URL 2 lớp để bắt các mẫu tấn công SQLi, LFI, XSS, Log4Shell và áp dụng cửa sổ trượt 60 giây để phát hiện brute-force SSH dồn dập mà không báo nhầm các lần gõ sai rải rác. Đo thực tế xử lý 50.000 dòng log hỗn hợp trong khoảng 0.25 giây (15.000+ dòng/giây ở tải tấn công nặng) và xuất sẵn lệnh chặn cho iptables, ufw và nginx.
+          - Xây dựng công cụ phân tích và phát hiện tấn công trên access log của Nginx/Apache và auth.log của OpenSSH (hỗ trợ cả IPv4/IPv6 và định dạng thời gian trên Ubuntu 24.04). Dùng bộ quy tắc regex kết hợp giải mã URL 2 lớp để bắt các mẫu tấn công SQLi, LFI, XSS, Log4Shell và áp dụng cửa sổ trượt 60 giây để phát hiện brute-force SSH dồn dập mà không báo nhầm các lần gõ sai rải rác. Đo thực tế xử lý 50.000 dòng log hỗn hợp trong khoảng 0.25 giây (15.000+ dòng/giây ở tải tấn công nặng) và xuất sẵn lệnh chặn cho iptables, ufw và nginx.
 
       - name: '[GuardFolder](https://github.com/LyVuDue/GuardFolder)'
         stack: Node.js, SHA-256 Stream, HMAC, Telegram Bot
